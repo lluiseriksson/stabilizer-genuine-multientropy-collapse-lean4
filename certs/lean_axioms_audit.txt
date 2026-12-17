@@ -1,0 +1,47 @@
+'StabilizerGM.GF4.add_comm' does not depend on any axioms
+'StabilizerGM.GF4.add_self' does not depend on any axioms
+'StabilizerGM.GF4.add_assoc' does not depend on any axioms
+'StabilizerGM.GF4.mul_comm' depends on axioms: [propext]
+'StabilizerGM.GF4.mul_assoc' depends on axioms: [propext]
+'StabilizerGM.GF4.mul_add' depends on axioms: [propext]
+'StabilizerGM.GF4.frob_invol' does not depend on any axioms
+'StabilizerGM.GF4.mul_inv_self' depends on axioms: [propext]
+'StabilizerGM.GF4.zeta_cube' depends on axioms: [propext]
+'StabilizerGM.commInt_diag_zero' depends on axioms: [propext]
+'StabilizerGM.commInt_skew' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.commGF4_diag_zero' depends on axioms: [propext]
+'StabilizerGM.commGF4_symm' depends on axioms: [propext]
+'StabilizerGM.complement_disjoint_of_union_univ' depends on axioms: [propext]
+'StabilizerGM.pow2_even_of_lt' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.pow2_mod4_zero_of_ge2' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.z4_single_plus_trace_cancel' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.z4_commutator_pair_cancel' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.coxeter_exponent_cancellation' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.pigeonhole_succ' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.pigeonhole_equal_phase' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.odd_group_order_mod2' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.corrected_eq37_sector_identity' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.q4_n3_sector_identity' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.q5_n3_sector_identity' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.phi6_gaussian_anomaly_identity' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.reduced_rank_modular_drop' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.psi4_semisimple_half_rank' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.psi4_modular_half_rank' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.kernel_dim_semisimple' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.kernel_dim_modular' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.modular_drop_zero_at_n2' does not depend on any axioms
+'StabilizerGM.modular_drop_pos_for_n_ge_3' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.witMod3_zero_r2_sum' does not depend on any axioms
+'StabilizerGM.witMod3_zero_diag_sum' does not depend on any axioms
+'StabilizerGM.witMod3_r3_dependent' does not depend on any axioms
+'StabilizerGM.witMod2_zero_r2_sum' does not depend on any axioms
+'StabilizerGM.witMod2_zero_diag_sum' does not depend on any axioms
+'StabilizerGM.witMod2_r3_dependent' does not depend on any axioms
+'StabilizerGM.five_qubit_named_states_zero_residual' depends on axioms: [propext]
+'StabilizerGM.p6_strict_collapse_violation' depends on axioms: [propext]
+'StabilizerGM.dual_vector_annihilates_lower_parties' depends on axioms: [propext]
+'StabilizerGM.no_universal_affine_collapse_q5_n4_p2' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.qutrit_q4_n3_dual_annihilates' depends on axioms: [propext]
+'StabilizerGM.no_universal_affine_collapse_q4_n3_p3' depends on axioms: [propext, Quot.sound]
+'StabilizerGM.qubit_q6_n4_dual_annihilates_all_8_shapes' depends on axioms: [propext]
+'StabilizerGM.no_universal_affine_collapse_q6_n4_p2' depends on axioms: [propext, Quot.sound]

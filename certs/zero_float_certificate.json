@@ -1,0 +1,309 @@
+{
+  "script": "verify_zero_float.py",
+  "ast_zero_float_and_div_signature": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "module_1_coxeter_n2": {
+    "coxeter_cases_verified": 16,
+    "f2_n2_arf_certified_graphs": 6,
+    "non_css_q4_z4_tuples_all_zero_mod4": 64
+  },
+  "module_2_semisimple_commutator": {
+    "commutator_matches_verified": 5,
+    "link3_c4_w2_by_prime": {
+      "2": {
+        "S4": "19/9",
+        "delta": "0"
+      },
+      "3": {
+        "S4": "20/9",
+        "delta": "-2/9"
+      },
+      "5": {
+        "S4": "22/9",
+        "delta": "0"
+      },
+      "7": {
+        "S4": "22/9",
+        "delta": "0"
+      }
+    },
+    "P6_p2_q5_n3_semisimple_residual": "0"
+  },
+  "module_3_modular_defect_psi4_and_qutrit_imposs": {
+    "psi4_rank_table": [
+      {
+        "n": 2,
+        "semi_half_rank": 14,
+        "mod_half_rank": 14,
+        "by_prime": {
+          "2": 14,
+          "3": 14,
+          "5": 14,
+          "7": 14
+        }
+      },
+      {
+        "n": 3,
+        "semi_half_rank": 60,
+        "mod_half_rank": 58,
+        "by_prime": {
+          "2": 60,
+          "3": 58,
+          "5": 60,
+          "7": 60
+        }
+      },
+      {
+        "n": 4,
+        "semi_half_rank": 156,
+        "mod_half_rank": 150,
+        "by_prime": {
+          "2": 150,
+          "3": 156,
+          "5": 156,
+          "7": 156
+        }
+      },
+      {
+        "n": 5,
+        "semi_half_rank": 320,
+        "mod_half_rank": 308,
+        "by_prime": {
+          "2": 320,
+          "3": 320,
+          "5": 308,
+          "7": 320
+        }
+      },
+      {
+        "n": 6,
+        "semi_half_rank": 570,
+        "mod_half_rank": 550,
+        "by_prime": {
+          "2": 550,
+          "3": 550,
+          "5": 570
+        }
+      }
+    ],
+    "psi4_mergers_checked_vs_p7": 13,
+    "core_3blk_leaf_checks_zero_jump": 72,
+    "core_2blk_leaf_checks_zero_jump": 42,
+    "core_1blk_leaf_checks_zero_jump": 3,
+    "same_prime_p3_q4_n3_det": "8/27",
+    "same_prime_p3_q4_n3_dual_w": [
+      0,
+      -1,
+      7,
+      -4
+    ],
+    "same_prime_p3_q4_n3_dual_dots": [
+      "4/9",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "module_4_exhaustive_5qubit_and_minimal_6qubit": {
+    "five_qubit_isomorphism_classes_verified_all_51_partitions_sgn1": 34,
+    "five_qubit_total_partitions_sgn1_certified": 1734,
+    "five_qubit_labeled_graphs_covered_by_S5_symmetry": 1024,
+    "c5_all_partitions_sgn1": 51,
+    "six_state_matrix": {
+      "Bell5": {
+        "rk_S5": 384,
+        "gauss_sign": 1,
+        "tuple": [
+          "1",
+          "9",
+          "7",
+          "12",
+          "2",
+          "6"
+        ],
+        "delta_gauss": "0"
+      },
+      "GHZ3": {
+        "rk_S5": 480,
+        "gauss_sign": 1,
+        "tuple": [
+          "5/4",
+          "47/4",
+          "39/4",
+          "33/2",
+          "3",
+          "9"
+        ],
+        "delta_gauss": "0"
+      },
+      "GHZ5": {
+        "rk_S5": 510,
+        "gauss_sign": 1,
+        "tuple": [
+          "85/64",
+          "105/8",
+          "25/2",
+          "75/4",
+          "5",
+          "10"
+        ],
+        "delta_gauss": "0"
+      },
+      "P5": {
+        "rk_S5": 942,
+        "gauss_sign": 1,
+        "tuple": [
+          "157/64",
+          "183/8",
+          "37/2",
+          "127/4",
+          "5",
+          "18"
+        ],
+        "delta_gauss": "0"
+      },
+      "C5": {
+        "rk_S5": 990,
+        "gauss_sign": 1,
+        "tuple": [
+          "165/64",
+          "195/8",
+          "20",
+          "135/4",
+          "5",
+          "20"
+        ],
+        "delta_gauss": "0"
+      },
+      "P6": {
+        "rk_S5": 1212,
+        "gauss_sign": 1,
+        "tuple": [
+          "101/32",
+          "115/4",
+          "45/2",
+          "40",
+          "6",
+          "22"
+        ],
+        "delta_gauss": "1/32"
+      }
+    },
+    "six_state_exact_det": "25/512",
+    "six_state_dual_dots": [
+      "5/32",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "P6_all_partitions_compared_vs_F5": 51,
+    "P6_only_modular_diff_partition": [
+      [
+        0
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "P6_only_modular_diff": "-1/8"
+  },
+  "module_5_same_prime_q6_impossibility_and_all_202_phi6": {
+    "phi6_p2_q6_n4_all_partitions_compared": 202,
+    "phi6_p2_q6_n4_modular_diffs": [
+      [
+        5,
+        [
+          [
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ],
+        "-1/32"
+      ],
+      [
+        4,
+        [
+          [
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3
+          ]
+        ],
+        "-1/8"
+      ]
+    ],
+    "phi6_p2_q6_n4_gaussian_anomaly": "1/640",
+    "delta_gauss_64_on_six_states": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "-1/32",
+      "1/640"
+    ],
+    "same_prime_p2_q6_n4_dual_w": [
+      20,
+      -10,
+      -28,
+      10,
+      -5,
+      10
+    ],
+    "same_prime_p2_q6_n4_K6_dot": "11/64",
+    "same_prime_p3_q6_n3_dual_w": [
+      -724,
+      -1626,
+      2124,
+      -636,
+      -60,
+      51,
+      756,
+      -408
+    ],
+    "same_prime_p3_q6_n3_K6_dot": "376/135"
+  },
+  "module_6_regression_and_bruteforce_arf": {
+    "edge_regressions_passed": 4,
+    "bruteforce_arf_cross_checks_passed": 20,
+    "signs_exercised": [
+      -1,
+      0,
+      1
+    ]
+  }
+}

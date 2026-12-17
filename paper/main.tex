@@ -1,0 +1,724 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GM}{\mathrm{GM}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title{\textbf{Characteristic Phase Diagram of Stabilizer Genuine Multi-Entropy Collapse: Universal Coxeter Factorization, Semisimple Maschke Collapse, and Minimal Six-Qubit Modular Refutation}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the arithmetic structure governing low-index collapse of the $q$-partite R\'enyi genuine multi-entropy $\GM_n^{(q)}$ ($2 \le n < q$) for pure prime-dimensional ($p$-dit) stabilizer states, resolving the stabilizer collapse conjecture of Akella, Iizuka, and Miyata (\texttt{arXiv:2607.06050v2}) together with the open Coxeter factorization, semisimple collapse, and five-party qubit problems posed by Camargo, Iizuka, and Nishida (\texttt{arXiv:2612.15680v1}, Section~9).
+First, we prove the all-$q$, all-prime-$p$ Coxeter bipartition factorization $Z_2^{(q)}(\ket{\psi}) = \prod_{\{X, X^c\}} \Tr(\rho_X^2)$ directly on arbitrary pure stabilizer groups: for odd primes $p$ via Walsh--Hadamard decomposition and for qubits ($p=2$, where $-1=+1$ obstructs sign-character methods) via Boolean M\"obius inversion on unnormalized Pauli operators $U(a, b) = X^a Z^b$ over $\ZZ_4$, combined with a disjoint-support and commutativity cancellation identity. A self-contained GHZ bipartition-recurrence argument then yields $\GM_2^{(q)} = 0$ for every odd $q \ge 3$ and $\GM_2^{(q)} = u_1 I_{q-1,2}$ for every even $q \ge 4$.
+Second, in the semisimple regime $p \nmid n$ ($2 \le n < q$), we prove that over a splitting field $\FF_{p^m}$ containing a primitive $n$-th root of unity, the replica bilinear operator of any weighted graph state $\ket{G}$ is similar to $\bigoplus_\chi \widehat{B}(\chi)$ with $\widehat{B}(\chi) = A - D_\chi^{-1} A D_\chi$ obeying the alternating commutator identity $D_\chi \widehat{B}(\chi) = [D_\chi, A]$. Combining even rank of alternating matrices with an odd-order group-averaging lemma (for $p=2$) and finite-field Hermitian/hyperbolic Gauss-sum evaluation proves unconditional positivity $Z_n^{(q)}(\ket{\psi}) = +p^{-\frac{1}{2}\sum_\chi \rk([D_\chi, A])} > 0$, while partition-lattice M\"obius inversion proves that every sector-law collapse identity (including the Gaussian low-index collapse formulas) holds universally for all pure stabilizer states whenever $p \nmid n$ and $2 \le n < q$.
+Third, in the modular regime $p \mid n$ ($n \ge 3$), we compute the exact replica half-rank of the six-qudit four-party linear cluster core $\ket{\Psi_4}$ for all primes $p$ and all $n \ge 2$, proving the universal modular jump $\frac{1}{2}\rk_{\FF_p}(B_{\Psi_4}) = 3n^3 - 2n^2 - n - \ind_{p \mid n}(n-1)(n-2)$, which vanishes at $n=2$ and is strictly negative whenever $p \mid n$ and $n \ge 3$. For qubits ($p=2$) at $(q=5, n=4)$, exhaustive exact verification over all $34$ isomorphism classes of five-qubit graph states (covering all $1{,}024$ labeled five-qubit graphs by $S_5$ symmetry, with Gauss sign $+1$ certified across all $34 \times 51 = 1{,}734$ merged partitions) shows zero violations at $N=5$, whereas the six-qubit linear cluster state $\ket{P_6}$ (five edges, partition $A=\{0,5\}, B=\{1\}, C=\{2\}, D=\{3\}, E=\{4\}$) strictly refutes collapse with $\Delta_{\mathrm{Gauss}}^{(5,4)} = +\frac{1}{32}\log 2$ (after correcting a coefficient swap between $S_4^{(2)}[4:1]$ and $S_4^{(2)}[3:2]$ in Eq.~(37) of \texttt{arXiv:2612.15680v1}).
+Fourth, explicit same-prime integer dual vectors (combined with $\ket{0}^{\otimes q}$ and $S_q$-symmetrization) prove that no state-independent affine or linear collapse formula over $\RR$ exists at $(p=3, q=4, n=3)$, $(p=2, q=5, n=4)$, $(p=2, q=6, n=4)$ (where $\ket{\Phi_6}^{(2)}$ gives $\Delta_{\mathrm{Gauss}}^{(6,4)} = +\frac{1}{640}\log 2$), or $(p=3, q=6, n=3)$, while unit-weight trees $\ket{\Psi_q}^{(p)}$ exhibit exact modular jump $-\ind_{p \mid n}(n-2)/n^{q-2}$ with provably prime-independent $\le 3$-party mergers for all $q \ge 4$, violating the semisimple M\"obius reduction at $(p=3, q \ge 4, n=3)$.
+All finite-field certificates, exhaustive enumerations, brute-force Arf cross-checks, and direct Hilbert-space contractions are independently checked in exact rational Python (\texttt{scripts/verify\_zero\_float.py}), $15$ parametrized \texttt{pytest} test cases, and a companion pure-\texttt{Init} Lean~4.36.0 library of $47$ audited arithmetic, combinatorial, and rational dual-vector lemmas (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 native\_decide}) at \url{https://github.com/lluiseriksson/stabilizer-genuine-multientropy-collapse-lean4} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\section{Introduction}
+
+Multipartite entanglement cannot be reconstructed from bipartite entanglement spectra alone. To probe genuinely $q$-partite correlations systematically, Gadde, Krishna, and Sharma~\cite{GKS2022} and Penington, Walter, and Witteveen~\cite{PWW22} introduced the $q$-party R\'enyi multi-entropy $S_n^{(q)}$ and its genuine subtraction $\GM_n^{(q)}$, designed so that every contribution supported on fewer than $q$ parties cancels identically~\cite{IizukaNishida2025,GJKS2024}. While $\GM_n^{(q)}$ detects genuine $q$-partite entanglement in general quantum states, a striking simplification was recently discovered in structured classes of states at low replica index $2 \le n < q$: the $q$-partite genuine multi-entropy \emph{collapses} to a state-independent linear combination of lower-party multi-entropies.
+
+For pure qubit stabilizer states, the four-party $n=2$ identity $\GM_2^{(4)}(a=\frac{1}{3}) = -\frac{1}{4} I_{3,2}$ was observed numerically on random graph states by Iizuka and Lin~\cite{IizukaLin2026} and linked to a conjectured all-$q$ Coxeter factorization formula of Akella, Gadde, and Pandey~\cite{AkellaGaddePandey2026} that had been proved only for $q=2,3$. Studying Kitaev's toric code, Akella, Iizuka, and Miyata~\cite{AkellaIizukaMiyata2026} discovered that four-party collapse persists at $n=3$ with $\GM_3^{(4)}(a) = (\frac{1}{9} - a) I_3$, breaks down at $n=4$, and formulated the general conjecture:
+
+\begin{quote}
+\emph{Conjecture (Akella, Iizuka, and Miyata~\cite{AkellaIizukaMiyata2026}):} For any pure stabilizer state and $q \ge 4$, the $q$-partite genuine multi-entropy $\GM_n^{(q)}$ at integer replica index $2 \le n < q$ collapses to a linear combination of multi-entropies involving at most $q-2$ parties.
+\end{quote}
+
+Subsequently, Czech, Feng, Harper, Ju, and Zhao~\cite{Czech2026Gauss} recast the R\'enyi multi-entropy of prime-$p$ stabilizer states as a finite-field quadratic Gauss sum problem (see also~\cite{Czech2026Arf} for graph-state inner products and the Arf invariant) and highlighted an arithmetic branching between $p \nmid n$ and $p \mid n$ on loop cores. Separately, Chang, Goswami, Iizuka, and Miyata~\cite{ChangGoswamiIizukaMiyata2026} constructed Abelian Chern--Simons link states exhibiting breakdown of four-party $n=3$ collapse for qutrits ($p=3$). Most recently, Camargo, Iizuka, and Nishida~\cite{CamargoIizukaNishida2026} proved that for arbitrary finite-mode pure bosonic Gaussian states, low-index collapse holds universally for all $2 \le n < q$ via Fourier diagonalization of the replica group $\ZZ_n^{q-1}$: because each Fourier character assigns at most $n < q$ distinct phases to the $q$ parties, the pigeonhole principle forces at least two parties to share a phase and merge. In Section~9 of~\cite{CamargoIizukaNishida2026}, the authors highlighted three fundamental open problems for stabilizer states:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{All-$q$ Coxeter factorization at $n=2$:} Because $-1=+1$ in $\FF_2$, the Gaussian sign-character derivation does not transfer to qubit stabilizer states; proving $Z_2^{(q)} = \prod_{\{X, X^c\}} \Tr(\rho_X^2)$ for general $q \ge 4$ remained open.
+\item \emph{General stabilizer collapse in the semisimple regime:} Extending the $q=4, n=3$ toric-code observation to arbitrary qubit (and prime-$p$ qudit) stabilizer states with $p \nmid n$ and $2 \le n < q$ remained open.
+\item \emph{Qubit stabilizer collapse at $q=5, n=4$:} Observing that the four-qutrit link state of~\cite{ChangGoswamiIizukaMiyata2026} breaks collapse at $(p=3, q=4, n=3)$ where $x^3-1 = (x-1)^3$ over $\FF_3$, Camargo, Iizuka, and Nishida emphasized that over $\FF_2$, $x^4-1 = (x-1)^4$ obstructs the Gaussian proof at $n=4$, yet left completely open whether qubit stabilizer genuine multi-entropy collapses at $(q=5, n=4)$.
+\end{enumerate}
+
+In this paper we resolve all three problems and establish the arithmetic phase diagram of stabilizer genuine multi-entropy collapse across the Coxeter, semisimple, and primary modular regimes (Table~\ref{tab:phase-diagram}), showing that the controlling invariant is the modular divisibility condition $p \mid n$ versus $p \nmid n$ together with the special Coxeter rescue at $n=2$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Characteristic phase diagram of low-index ($2 \le n < q$) genuine multi-entropy collapse for pure prime-$p$ stabilizer states across the Coxeter, semisimple, and established modular regimes (see Section~\ref{sec:open} for remaining modular points such as $(3,5,3)$, $(2, q \ge 7, 4)$, and $p \mid n, n \ge 5, q = n+1$).}
+\label{tab:phase-diagram}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+Regime & Parameters ($2 \le n < q$) & Collapse Status & Controlling Mechanism \\
+\midrule
+Coxeter ($n=2$) & $n=2$, all $q \ge 3$, all primes $p$ & \textbf{Holds universally} (Thm.~\ref{thm:coxeter}, Cor.~\ref{cor:n2-gm}) & $\ZZ_4$ Boolean M\"obius ($p=2$) / Walsh--Hadamard ($p$ odd) \\
+Semisimple ($p \nmid n$) & $p \nmid n$, all $2 \le n < q$, all $p$ & \textbf{Holds universally} (Thm.~\ref{thm:semisimple}) & Maschke splitting + $[D_\chi, A]$ even rank + partition M\"obius inversion \\
+Modular ($p \mid n$, $n \ge 3$) & $(3,4,3)$, $(2,5,4)$, $(2,6,4)$, $(3,6,3)$; $(3, q \ge 4, 3)$ & \textbf{Fails}: no affine/linear collapse over $\RR$ at $(3,4,3)$, $(2,5,4)$, $(2,6,4)$, $(3,6,3)$; semisimple reduction~\eqref{eq:mobius-reduction} violated for all $(3, q \ge 4, 3)$ (Thms.~\ref{thm:modular}--\ref{thm:higher-q}) & Non-semisimple $\mathcal{D}|_{U_2 \times U_3}$ jump $\Delta(\frac{1}{2}\rk) = -(n-1)(n-2)$ on $\ket{\Psi_4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries, Conventions, and Local Clifford Reduction}
+
+\subsection{R\'enyi multi-entropy and genuine multi-entropy}
+
+Let $\ket{\psi} \in \bigotimes_{k=1}^q \mathcal{H}_k$ be a pure $q$-party quantum state with density operator $\rho = \proj{\psi}$, and let $n \ge 2$ be an integer replica index. Label the $M := n^{q-1}$ replicas by elements $r = (r_1, \dots, r_{q-1}) \in \Gamma := \ZZ_n^{q-1}$. For each $k \in \{1, \dots, q-1\}$, let $\pi_k \in S_M$ be the translation permutation $\pi_k(r) := r + e_k \pmod{n}$, where $e_k$ is the $k$-th standard basis vector of $\ZZ_n^{q-1}$, and let $\pi_q := \mathrm{id} \in S_M$. (By relabeling ket replicas $r \mapsto r + e_k$, the cyclic permutation shifts are fully symmetric under $S_q$ permutations of the $q$ parties.) The replica partition function and $q$-party R\'enyi-$n$ multi-entropy are
+\begin{equation}\label{eq:Znq-def}
+Z_n^{(q)}(\ket{\psi}) := \Tr\!\Bigl(\rho^{\otimes M} \bigotimes_{k=1}^q \pi_k\Bigr), \qquad
+S_n^{(q)}(\ket{\psi}) := -\frac{\log Z_n^{(q)}(\ket{\psi})}{(n-1) n^{q-2}},
+\end{equation}
+whenever $Z_n^{(q)}(\ket{\psi}) > 0$. Throughout this paper we work in base-$p$ logarithms ($\log = \log_p$) when evaluating prime-$p$ stabilizer states, so that every entropy is an exact rational number; restoring natural logarithms multiplies all entropies by $\log p$. At $q=2$, \eqref{eq:Znq-def} reduces to the ordinary bipartite R\'enyi-$n$ entropy $S_n^{(2)}(A) = \frac{1}{1-n}\log \Tr(\rho_A^n)$.
+
+For any set partition $\tau$ of $\{1, \dots, q\}$ into $|\tau|$ blocks, merging the parties inside each block yields a coarsened $|\tau|$-party state and its multi-entropy $S_n^{(|\tau|)}(\tau)$. Given an integer partition $[\lambda]$ of $q$ (such as $[2:1:1]$ for $q=4$ or $[2:1:1:1]$ for $q=5$), we write $S_n^{(|\lambda|)}[\lambda]$ for the \emph{sum} of $S_n^{(|\tau|)}(\tau)$ over all set partitions $\tau$ of shape $[\lambda]$, matching the convention of~\cite{CamargoIizukaNishida2026}. Explicitly:
+\begin{itemize}[leftmargin=2em]
+\item For $q = 4$, writing $T_{211} := S_n^{(3)}[2:1:1]$ ($6$ partitions), $U := S_n^{(2)}[3:1]$ ($4$ cuts), $V := S_n^{(2)}[2:2]$ ($3$ cuts), and $I_{3,n} := U - V$, the one-parameter genuine multi-entropy family~\cite{AkellaIizukaMiyata2026,CamargoIizukaNishida2026} is
+\begin{equation}\label{eq:GM4-def}
+\GM_n^{(4)}(a) := S_n^{(4)} - \frac{1}{3} T_{211} + \Bigl(\frac{1}{3} - a\Bigr) U + a V,
+\end{equation}
+and the Gaussian low-index collapse identity~\cite[Eq.~(1)]{CamargoIizukaNishida2026} reads
+\begin{equation}\label{eq:GM4-gauss}
+\GM_n^{(4)}(a) = \Bigl(\frac{n^2 - 3n + 3}{3n^2} - a\Bigr) I_{3,n}, \qquad n \in \{2, 3\}.
+\end{equation}
+At $n=3$, substituting \eqref{eq:GM4-def} into \eqref{eq:GM4-gauss} cancels $a$ identically and is equivalent to the $a$-independent identity
+\begin{equation}\label{eq:q4-n3-id}
+\Delta_{\mathrm{Gauss}}^{(4,3)} := S_3^{(4)} - \frac{1}{3} T_{211} + \frac{2}{9} U + \frac{1}{9} V = 0.
+\end{equation}
+
+\item For $q = 5$, writing $P_{2111} := S_n^{(4)}[2:1:1:1]$ ($10$ partitions), $P_{311} := S_n^{(3)}[3:1:1]$ ($10$ partitions), $P_{221} := S_n^{(3)}[2:2:1]$ ($15$ partitions), $P_{41} := S_n^{(2)}[4:1]$ ($5$ cuts), and $P_{32} := S_n^{(2)}[3:2]$ ($10$ cuts), the one-parameter genuine multi-entropy family~\cite[Eqs.~(35)--(36)]{CamargoIizukaNishida2026} is $\GM_n^{(5)}(b) = \GM_n^{(5)}(0) + b\,\partial_b \GM_n^{(5)}$, where
+\[
+\partial_b \GM_n^{(5)} = \frac{2}{5} P_{221} - \frac{4}{5} P_{311} - \frac{1}{5} P_{32} + P_{41},
+\]
+and the Gaussian collapse identity for $n \in \{2, 3, 4\}$ reads $\GM_n^{(5)}(b) = \bigl(b + \frac{n-1}{2n^2}\bigr)\partial_b \GM_n^{(5)}$. At $n=4$ and $n=3$, canceling $b$ yields the exact parameter-free discrepancies
+\begin{align}
+\Delta_{\mathrm{Gauss}}^{(5,4)} &:= S_4^{(5)} - \frac{1}{4} P_{2111} + \frac{1}{8} P_{311} + \frac{1}{16} P_{221} - \frac{3}{32} P_{41} - \frac{1}{32} P_{32}, \label{eq:q5-n4-id}\\
+\Delta_{\mathrm{Gauss}}^{(5,3)} &:= S_3^{(5)} - \frac{1}{4} P_{2111} + \frac{5}{36} P_{311} + \frac{1}{18} P_{221} - \frac{1}{9} P_{41} - \frac{1}{36} P_{32}. \label{eq:q5-n3-id}
+\end{align}
+\end{itemize}
+
+\begin{remark}[Correction to the printed coefficients in Eq.~(37) of~\cite{CamargoIizukaNishida2026}]\label{rem:eq37-typo}
+In~\cite[Section~6.4]{CamargoIizukaNishida2026}, using the $2(n-1) n^{|\tau|-2}$ sector-sum normalization $B[\lambda]$ (which differs by an overall factor of~$2$ from $B(\sigma)$ in Lemma~\ref{lem:partition-mobius} below), the sector-weight table for $384 K = 384\bigl(S_4^{(5)} - \frac{1}{4}P_{2111}\bigr)$ correctly gives $384 K = -2 B[3:1:1] - B[2:2:1] - 5 B[4:1] - 3 B[3:2]$ together with $24 P_{311} = B[3:1:1] + 4 B[4:1] + B[3:2]$, $24 P_{221} = B[2:2:1] + 3 B[4:1] + 3 B[3:2]$, $6 P_{41} = B[4:1]$, and $6 P_{32} = B[3:2]$. Substituting these relations yields
+\begin{align*}
+384 K &= -48 P_{311} - 24 P_{221} + (48 + 18 - 30) P_{41} + (12 + 18 - 18) P_{32} \\
+      &= -48 P_{311} - 24 P_{221} + 36 P_{41} + 12 P_{32},
+\end{align*}
+and dividing by $384$ gives $-\frac{1}{8} P_{311} - \frac{1}{16} P_{221} + \frac{3}{32} P_{41} + \frac{1}{32} P_{32}$ as in~\eqref{eq:q5-n4-id}. In the displayed Eq.~(37) of~\cite{CamargoIizukaNishida2026}, the coefficients $\frac{1}{32}$ and $\frac{3}{32}$ on $P_{41}$ and $P_{32}$ were inadvertently transposed (an immediate check on a single Bell pair with three spectators gives $S_4^{(5)}=1$, $P_{2111}=9$, $P_{311}=7$, $P_{221}=12$, $P_{41}=2$, $P_{32}=6$, for which~\eqref{eq:q5-n4-id} vanishes identically while the transposed expression evaluates to $-\frac{1}{4}$). We have also verified~\eqref{eq:q5-n4-id} directly to $< 10^{-12}$ on random five-party complex bosonic Gaussian kernels in \texttt{tests/test\_adversarial.py} and checked the integer sector identity in \texttt{StabilizerGM/CoxeterAndSemisimple.lean}. Importantly, Eq.~(36) of~\cite{CamargoIizukaNishida2026} is completely unaffected by this display typo in Eq.~(37).
+\end{remark}
+
+\subsection{Prime-dimensional stabilizer states and local Clifford graph reduction}
+
+Let $p$ be a prime, $\omega_p := e^{2\pi i / p}$, and consider $N$ $p$-level qudits partitioned among $q$ parties via a surjection $P : \{1, \dots, N\} \to \{1, \dots, q\}$ (with $N_k := |P^{-1}(k)|$ qudits in party $k$, $\sum_{k=1}^q N_k = N$). The single-qudit generalized Pauli operators are $X\ket{x} = \ket{x+1 \bmod p}$ and $Z\ket{x} = \omega_p^x \ket{x}$. A pure $N$-qudit \emph{stabilizer state} $\ket{\psi}$ is the unique simultaneous $+1$-eigenstate of a maximal abelian subgroup $S$ of order $p^N$ in the $N$-qudit Pauli group (not containing non-trivial scalar multiples of $I$), so that
+\begin{equation}\label{eq:stab-projector}
+\rho = \proj{\psi} = \frac{1}{p^N} \sum_{g \in S} g.
+\end{equation}
+For every subset $X \subseteq \{1, \dots, q\}$ of parties, let $S_X := \{g \in S : \operatorname{supp}(g) \subseteq P^{-1}(X)\}$ denote the subgroup of stabilizers supported exclusively on $X$ (identity on $X^c$). Tracing out $X^c$ in~\eqref{eq:stab-projector} immediately yields $\rho_X = p^{-N_X} \sum_{g \in S_X} g_X$, whence the bipartite purity and R\'enyi-$2$ entropy obey the exact subgroup counting law
+\begin{equation}\label{eq:stab-purity}
+\Tr(\rho_X^2) = \frac{|S_X|}{p^{N_X}} = p^{-S_2^{(2)}(X)}, \qquad |S_X| = p^{N_X - S_2^{(2)}(X)}.
+\end{equation}
+
+Every pure $p$-dit stabilizer state ($p$ prime) is locally Clifford equivalent (via single-qudit Clifford gates acting individually on each qudit, hence strictly within each party) to a weighted graph state~\cite{VandenNest2004,Schlingemann2002,BahramgiriBeigi2006,Czech2026Gauss}
+\begin{equation}\label{eq:graph-state}
+\ket{G} = p^{-N/2} \sum_{x \in \FF_p^N} \omega_p^{Q_G(x)} \ket{x}, \qquad Q_G(x) := \sum_{1 \le u < w \le N} A_{uw} x_u x_w,
+\end{equation}
+where $A = (A_{uw}) \in \FF_p^{N \times N}$ is a symmetric matrix with zero diagonal ($A_{uu} = 0$, $A_{uw} = A_{wu}$). Because $Z_n^{(q)}$ is invariant under all local unitaries $\bigotimes_{k=1}^q U_k$, proving a property of $Z_n^{(q)}$ or $S_n^{(q)}$ for all weighted graph states~\eqref{eq:graph-state} establishes it for all pure prime-$p$ stabilizer states without loss of generality.
+
+Substituting~\eqref{eq:graph-state} into~\eqref{eq:Znq-def} contracts each bra variable $y_{r, u}$ with ket variable $x_{\pi_{P(u)}(r), u}$, yielding the exact finite-field quadratic Gauss sum
+\begin{equation}\label{eq:replica-gauss}
+Z_n^{(q)}(\ket{G}) = p^{-MN} \sum_{x \in \FF_p^{MN}} \omega_p^{Q_{\mathrm{tot}}(x)}, \qquad Q_{\mathrm{tot}}(x) := \Phi(x) - \Phi(Tx),
+\end{equation}
+where $\Phi(x) := \sum_{r \in \Gamma} Q_G(x^{(r)})$ and $(Tx)_{r, u} := x_{\pi_{P(u)}(r), u}$ is the local replica-shift permutation. Because $A_{uu} = 0$, every monomial in $Q_{\mathrm{tot}}(x)$ has the form $c\, x_{r_1, u} x_{r_2, w}$ with $u \ne w$; hence $Q_{\mathrm{tot}}$ has \emph{zero diagonal terms} and \emph{zero linear terms} in every characteristic $p \ge 2$. Its associated symmetric bilinear form $B(x, y) := Q_{\mathrm{tot}}(x+y) - Q_{\mathrm{tot}}(x) - Q_{\mathrm{tot}}(y) = x^T B y$ has matrix
+\begin{equation}\label{eq:B-matrix}
+B = B_\Phi - T^T B_\Phi T \in \FF_p^{MN \times MN}, \qquad (B_\Phi)_{(r,u),(r',w)} = \delta_{r,r'} A_{uw},
+\end{equation}
+which is symmetric with zero diagonal (hence alternating over $\FF_2$) and $\Gamma$-translation invariant.
+
+\section{Universal All-\texorpdfstring{$q$}{q}, All-Prime-\texorpdfstring{$p$}{p} Coxeter Factorization at \texorpdfstring{$n = 2$}{n = 2}}
+
+We first prove the all-$q$ Coxeter bipartition factorization directly on the stabilizer group $S$, without invoking graph-state reduction or sign characters of $\ZZ_2$ over $\FF_2$.
+
+\begin{theorem}[Universal stabilizer Coxeter factorization at $n=2$]\label{thm:coxeter}
+Let $p \ge 2$ be any prime, $q \ge 2$ be any integer, and $\ket{\psi}$ be any pure $q$-party $p$-dit stabilizer state (with arbitrary qudit counts $N_1, \dots, N_q$ and no symmetry assumptions). Then
+\begin{equation}\label{eq:coxeter-factor}
+Z_2^{(q)}(\ket{\psi}) = \prod_{\{X, X^c\}} \Tr(\rho_X^2), \qquad S_2^{(q)}(\ket{\psi}) = \frac{1}{2^{q-2}} \sum_{\{X, X^c\}} S_2^{(2)}(X),
+\end{equation}
+where the product and sum run over all $2^{q-1} - 1$ unordered nontrivial bipartitions $\{X, X^c\}$ of $\{1, \dots, q\}$.
+\end{theorem}
+
+\begin{proof}
+Set $M := 2^{q-1}$ and index the replicas by binary vectors $r = (r_1, \dots, r_{q-1}) \in \{0, 1\}^{q-1} = \ZZ_2^{q-1}$. Substituting~\eqref{eq:stab-projector} into~\eqref{eq:Znq-def} gives
+\begin{equation}\label{eq:n2-pauli-exp}
+Z_2^{(q)}(\ket{\psi}) = p^{-MN} \sum_{(g^{(r)})_{r \in \ZZ_2^{q-1}} \in S^M} \prod_{k=1}^q \Tr\!\Bigl(\Bigl(\bigotimes_{r \in \ZZ_2^{q-1}} g_k^{(r)}\Bigr) \pi_k\Bigr).
+\end{equation}
+For each $k \in \{1, \dots, q-1\}$, $\pi_k$ is a product of $2^{q-2}$ disjoint $2$-cycles $(r, r + e_k)$ (uniquely indexed by $r \in \{0,1\}^{q-1}$ with $r_k = 0$), contributing $\Tr\bigl(g_k^{(r)} g_k^{(r+e_k)}\bigr)$ on each $2$-cycle; for $k = q$, $\pi_q = \mathrm{id}$ consists of $2^{q-1}$ $1$-cycles, contributing $\Tr\bigl(g_q^{(r)}\bigr)$ on each replica $r$. We separate $p=2$ and odd primes $p$.
+
+\medskip
+\noindent\textbf{Case 1: Qubits ($p = 2$).}
+Rather than Hermitian Paulis $i^{a \cdot b} X^a Z^b$ (whose sign cocycle fails to be bilinear on general Lagrangian subspaces, e.g., on the four-qubit complete graph $K_4$), we work with the \emph{unnormalized} Pauli strings $U(a, b) := X^a Z^b$ for $v = (a, b) \in \FF_2^{2N}$, which satisfy the strictly bilinear multiplication law
+\begin{equation}\label{eq:U-mult}
+U(a, b)\, U(a', b') = (-1)^{b \cdot a'} U(a + a', b + b'), \qquad U(a, b)^2 = (-1)^{a \cdot b} I,
+\end{equation}
+and trace orthogonality $\Tr\bigl(U(a, b) U(a', b')\bigr) = 2^N (-1)^{a \cdot b} \delta_{v, v'}$, where dot products $a \cdot b \in \ZZ$ are evaluated on $\{0, 1\}$-representatives (so only their parity mod~$2$ enters $(-1)^{a \cdot b}$ and $2(a \cdot b) \bmod 4$). The stabilizer group $S$ is parametrized by a Lagrangian (maximal isotropic) subspace $L \subset \FF_2^{2N}$ ($\dim_{\FF_2} L = N$) and a $\ZZ_4$-valued phase exponent $\eta : L \to \ZZ_4$ via $g(v) = i^{\eta(v)} U(v)$. Because every $g(v) \in S$ obeys $g(v)^2 = +I$ and $g(v) g(v') = g(v + v')$, \eqref{eq:U-mult} yields two exact congruences modulo~$4$ for all $v = (a, b), v' = (a', b') \in L$:
+\begin{equation}\label{eq:eta-z4}
+\eta(v) \equiv a \cdot b \pmod{2}, \qquad \eta(v + v') \equiv \eta(v) + \eta(v') + 2(b \cdot a') \pmod{4}.
+\end{equation}
+Because $L$ is globally isotropic ($a \cdot b' + b \cdot a' \equiv 0 \pmod{2}$), the bilinear cross-term $2(b \cdot a') \equiv 2(a \cdot b') \pmod{4}$ is symmetric on $L \times L$, and vanishes identically whenever $v$ and $v'$ have disjoint qubit supports.
+
+In~\eqref{eq:n2-pauli-exp}, the trace on party $q$ vanishes unless $v_q^{(r)} = 0$ for all $r$, and the $2$-cycle traces on parties $k \in \{1, \dots, q-1\}$ vanish unless $v_k^{(r + e_k)} = v_k^{(r)}$ for all $r$. When these linear constraints hold, every $1$-cycle on party $q$ contributes $2^{N_q}$, every $2$-cycle $(r, r+e_k)$ on party $k$ ($r_k = 0$) contributes $\Tr\bigl(U(v_k^{(r)})^2\bigr) = 2^{N_k} i^{2(a_k^{(r)} \cdot b_k^{(r)})}$, and the stabilizer prefactors multiply to $i^{\sum_r \eta(v^{(r)})}$. Thus the total phase of any valid tuple $(v^{(r)})$ is $i^\Theta$ with
+\begin{equation}\label{eq:Theta-def}
+\Theta \equiv \sum_{r \in \{0,1\}^{q-1}} \eta\bigl(v^{(r)}\bigr) \;+\; \sum_{k=1}^{q-1} \sum_{\substack{r \in \{0,1\}^{q-1} \\ r_k = 0}} 2\bigl(a_k^{(r)} \cdot b_k^{(r)}\bigr) \pmod{4}.
+\end{equation}
+
+Every function $v : \{0, 1\}^{q-1} \to L$ admits a unique \emph{Boolean M\"obius} (multilinear polynomial) expansion over $\FF_2$:
+\begin{equation}\label{eq:mobius}
+v^{(r)} = \sum_{T \subseteq \{1, \dots, q-1\}} w_T \prod_{j \in T} r_j = \sum_{T \subseteq \operatorname{supp}(r)} w_T, \qquad w_T = \sum_{S \subseteq T} v^{(\ind_S)} \in L.
+\end{equation}
+Since $v_k^{(r)}$ is independent of $r_k$ if and only if $(w_T)_k = 0$ whenever $k \in T$, and $v_q^{(r)} = 0$ for all $r$ if and only if $(w_T)_q = 0$ for all $T$, the valid tuples $(v^{(r)})$ are in exact bijection with unconstrained tuples $(w_T)_{T \subseteq [q-1]}$ satisfying
+\begin{equation}\label{eq:wT-support}
+w_T \in L_{X_T}, \qquad X_T := \{1, \dots, q-1\} \setminus T,
+\end{equation}
+where $L_X \subset L$ is the subspace of stabilizers supported on party subset $X$. Write $w_T = (a(w_T), b(w_T))$ and set $T_k := [q-1] \setminus \{k\}$ (so $X_{T_k} = \{k\}$). We evaluate both sums in~\eqref{eq:Theta-def} modulo~$4$:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \emph{First sum $\sum_r \eta(v^{(r)})$:} Iterating the bilinear law~\eqref{eq:eta-z4} on $v^{(r)} = \sum_{T \subseteq \operatorname{supp}(r)} w_T$ and counting the $2^{q-1-|U|}$ vectors $r \in \{0,1\}^{q-1}$ containing a given subset $U \subseteq [q-1]$ gives
+\begin{align*}
+\sum_{r \in \{0,1\}^{q-1}} \eta\bigl(v^{(r)}\bigr) &\equiv \sum_{T \subseteq [q-1]} 2^{q-1-|T|}\, \eta(w_T) \\
+&\quad + \sum_{\{T_1, T_2\},\; T_1 \ne T_2} 2^{q-1-|T_1 \cup T_2|} \cdot 2\bigl(b(w_{T_1}) \cdot a(w_{T_2})\bigr) \pmod{4}.
+\end{align*}
+In the pairwise sum, if $|T_1 \cup T_2| \le q-2$, then $2^{q-1-|T_1 \cup T_2|} \cdot 2$ is divisible by~$4$; if $T_1 \cup T_2 = [q-1]$, then $X_{T_1} \cap X_{T_2} = [q-1] \setminus (T_1 \cup T_2) = \emptyset$, so $w_{T_1}$ and $w_{T_2}$ have disjoint qubit supports and $b(w_{T_1}) \cdot a(w_{T_2}) = 0$. In the single sum, if $|T| \le q-3$, then $2^{q-1-|T|} \equiv 0 \pmod{4}$; if $T = [q-1]$, then $X_{[q-1]} = \emptyset$ forces $w_{[q-1]} = 0$ and $\eta(0) = 0$. Hence only the $q-1$ subsets $T = T_k$ ($|T_k| = q-2$, $X_{T_k} = \{k\}$) survive, contributing (via $\eta(w_{T_k}) \equiv a(w_{T_k}) \cdot b(w_{T_k}) = a_k(w_{T_k}) \cdot b_k(w_{T_k}) \pmod{2}$)
+\[
+\sum_{r \in \{0,1\}^{q-1}} \eta\bigl(v^{(r)}\bigr) \equiv \sum_{k=1}^{q-1} 2\,\eta(w_{T_k}) \equiv \sum_{k=1}^{q-1} 2\bigl(a_k(w_{T_k}) \cdot b_k(w_{T_k})\bigr) \pmod{4}.
+\]
+
+\item \emph{Second sum (party-$k$ $2$-cycle traces):} Fix $k \in \{1, \dots, q-1\}$. For every $r$ with $r_k = 0$, only subsets $T \subseteq T_k$ occur in $v_k^{(r)} = \sum_{T \subseteq \operatorname{supp}(r)} (w_T)_k$, and each $U \subseteq T_k$ is contained in $2^{q-2-|U|}$ vectors $r$ with $r_k = 0$. Expanding $2(a_k^{(r)} \cdot b_k^{(r)})$ modulo~$4$ yields
+\begin{align*}
+\sum_{r :\, r_k = 0} 2\bigl(a_k^{(r)} \cdot b_k^{(r)}\bigr) &\equiv \sum_{T \subseteq T_k} 2^{q-2-|T|} \cdot 2\bigl(a_k(w_T) \cdot b_k(w_T)\bigr) \\
+&\quad + \sum_{\substack{\{T_1, T_2\} \subseteq 2^{T_k} \\ T_1 \ne T_2}} 2^{q-2-|T_1 \cup T_2|} \cdot 2\bigl(a_k(w_{T_1})\cdot b_k(w_{T_2}) \\[-2pt]
+&\qquad\qquad\qquad\qquad\qquad\qquad\qquad + a_k(w_{T_2})\cdot b_k(w_{T_1})\bigr) \pmod{4}.
+\end{align*}
+Every single term with $T \subsetneq T_k$ has coefficient divisible by~$4$, leaving only $T = T_k$, which contributes $2\bigl(a_k(w_{T_k}) \cdot b_k(w_{T_k})\bigr)$. Every cross-term with $T_1 \cup T_2 \subsetneq T_k$ has coefficient divisible by~$4$; for the remaining pairs with $T_1 \cup T_2 = T_k = [q-1] \setminus \{k\}$, the party supports intersect \emph{exclusively on party~$k$}:
+\[
+X_{T_1} \cap X_{T_2} = [q-1] \setminus (T_1 \cup T_2) = \{k\}.
+\]
+Because $L$ is globally isotropic (commuting), the global symplectic inner product of $w_{T_1}$ and $w_{T_2}$ vanishes modulo~$2$ and restricts identically to their sole overlapping party~$k$:
+\[
+a_k(w_{T_1})\cdot b_k(w_{T_2}) + a_k(w_{T_2})\cdot b_k(w_{T_1}) = a(w_{T_1})\cdot b(w_{T_2}) + b(w_{T_1})\cdot a(w_{T_2}) \equiv 0 \pmod{2}.
+\]
+Multiplying by~$2$ kills every surviving cross-term modulo~$4$.
+\end{enumerate}
+Adding both sums in~\eqref{eq:Theta-def} gives $\Theta \equiv \sum_{k=1}^{q-1} 4\bigl(a_k(w_{T_k}) \cdot b_k(w_{T_k})\bigr) \equiv 0 \pmod{4}$, so $i^\Theta = +1$ for every valid tuple $(w_T)$ and every $q \ge 2$.
+
+\medskip
+\noindent\textbf{Case 2: Odd primes ($p \ge 3$).}
+Represent each $N$-qudit Weyl operator by $W(a, b) := \omega_p^{2^{-1} a \cdot b} X^a Z^b$ ($2^{-1} := (p+1)/2 \bmod p$), so $W(v)^\dagger = W(-v)$, $\Tr(W(v) W(v')) = p^N \delta_{v', -v}$, and $W(v) W(v') = W(v + v')$ whenever $v, v'$ lie in an isotropic subspace $L \subset \FF_p^{2N}$. Each element of $S$ has the form $g(v) = \omega_p^{\phi(v)} W(v)$ where $\phi : L \to \FF_p$ is an \emph{additive} homomorphism ($\phi(v + v') = \phi(v) + \phi(v')$). The trace conditions in~\eqref{eq:n2-pauli-exp} force $v_q^{(r)} = 0$ and $v_k^{(r + e_k)} = -v_k^{(r)}$ for $k \in \{1, \dots, q-1\}$, with every $2$-cycle evaluating to $\Tr(W(v_k^{(r)}) W(-v_k^{(r)})) = p^{N_k}$. Since $2$ is invertible in $\FF_p$, every function $v : \{0,1\}^{q-1} \to L$ admits a unique Walsh--Hadamard expansion over $\FF_p$:
+\[
+v^{(r)} = \sum_{s \in \{+1, -1\}^{q-1}} w_s \prod_{j=1}^{q-1} s_j^{r_j}, \qquad w_s \in L.
+\]
+The shift constraints $v_k^{(r + e_k)} = -v_k^{(r)}$ and $v_q^{(r)} = 0$ hold if and only if $w_s \in L_{X_s}$ with $X_s := \{k \in [q-1] : s_k = -1\}$. By linearity of $\phi$, the total phase exponent is
+\[
+\sum_{r \in \{0,1\}^{q-1}} \phi\bigl(v^{(r)}\bigr) = \phi\!\Bigl(\sum_{r \in \{0,1\}^{q-1}} v^{(r)}\Bigr) = \phi\bigl(2^{q-1} w_{(+1, \dots, +1)}\bigr) = \phi(0) = 0 \pmod{p},
+\]
+since $X_{(+1,\dots,+1)} = \emptyset$ implies $w_{(+1,\dots,+1)} = 0$. Hence every nonzero term again has phase $+1$.
+
+\medskip
+\noindent\textbf{Exact count and exponent cancellation (all primes $p \ge 2$).}
+In both cases, as $T$ (resp.~$s$) ranges over all $2^{q-1}$ indices, $X_T$ (resp.~$X_s$) ranges once over all subsets of $\{1, \dots, q-1\}$; the empty subset gives $|L_\emptyset| = 1$, while the $2^{q-1}-1$ nonempty subsets $X \subseteq \{1, \dots, q-1\}$ correspond bijectively to the unordered nontrivial bipartitions $\{X, X^c\}$ of $\{1, \dots, q\}$ (each containing $q$ in $X^c$). By~\eqref{eq:stab-purity}, $|L_X| = |S_X| = p^{N_X} \Tr(\rho_X^2)$. Each party $k \in \{1, \dots, q-1\}$ lies in exactly $2^{q-2}$ subsets $X \subseteq [q-1]$, so $\sum_{X \subseteq [q-1]} N_X = 2^{q-2}(N - N_q)$. Combining the prefactor $p^{-2^{q-1} N}$, the trace factor $p^{2^{q-2}(N - N_q) + 2^{q-1} N_q} = p^{2^{q-2}(N + N_q)}$, and $\prod_{X} |S_X|$ yields
+\[
+Z_2^{(q)}(\ket{\psi}) = p^{-2^{q-1} N + 2^{q-2}(N + N_q) + 2^{q-2}(N - N_q)} \prod_{\{X, X^c\}} \Tr(\rho_X^2) = \prod_{\{X, X^c\}} \Tr(\rho_X^2),
+\]
+since $-2^{q-1} N + 2^{q-2}(N + N_q) + 2^{q-2}(N - N_q) = 0$. Taking $-\frac{1}{2^{q-2}}\log$ gives~\eqref{eq:coxeter-factor}.
+\end{proof}
+
+\begin{corollary}[Universal $n=2$ genuine multi-entropy collapse]\label{cor:n2-gm}
+For every prime $p \ge 2$, every $q \ge 3$, and every pure $q$-party $p$-dit stabilizer state $\ket{\psi}$, let $\GM_2^{(q)}$ be any permutation-symmetric genuine multi-entropy (a linear combination of $S_2^{(|\lambda|)}[\lambda]$ vanishing identically whenever at least one party is unentangled from the remaining $q-1$ parties). Writing $\GM_2^{(q)}$ via~\eqref{eq:coxeter-factor} in the bipartite basis $\sum_{r=1}^{\lfloor q/2 \rfloor} u_r S_2^{(2)}[q-r : r]$ ($u_r \in \RR$), we have:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item For every odd $q \ge 3$, $u_r = 0$ for all $r$ and hence $\GM_2^{(q)}(\ket{\psi}) = 0$ identically (in particular, $\GM_2^{(3)} = 0$ and $\GM_2^{(5)}(b) = 0$).
+\item For every even $q = 2m \ge 4$, $u_r = (-1)^{r-1} u_1$ for all $1 \le r \le m$, and hence $\GM_2^{(2m)}(\ket{\psi}) = u_1 I_{2m-1, 2}(\ket{\psi})$, where $I_{2m-1, 2} := \sum_{r=1}^{m} (-1)^{r-1} S_2^{(2)}[2m-r : r]$ (in particular, $\GM_2^{(4)}(a) = (\frac{1}{12} - a) I_{3,2}$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Applying~\eqref{eq:coxeter-factor} to every multi-entropy term $S_2^{(|\tau|)}(\tau)$ in $\GM_2^{(q)}$ expresses $\GM_2^{(q)}$ in the bipartite basis $\sum_{r=1}^{\lfloor q/2 \rfloor} u_r S_2^{(2)}[q-r : r]$ with state-independent coefficients $u_r \in \RR$. Evaluate this expression on any $(q-1)$-party pure stabilizer state with party~$q$ as an unentangled spectator, $\ket{\phi}_{1 \dots q-1} \otimes \ket{0}_q$. Set $L' := q - 1$, $K := \lfloor L'/2 \rfloor$, and $E_k(\ket{\phi}) := \sum_{X \subset [L'],\, |X| = k} S_2^{(2)}(X)$ ($E_0 := 0$). Because $S_2^{(2)}(Z \cup \{q\}) = S_2^{(2)}(Z)$ for every $Z \subseteq [L']$, each bipartite shape sum restricts as $S_2^{(2)}[q-r : r] = E_r + E_{r-1}$ for $1 \le r < q/2$, while for even $q = 2m$ the balanced shape satisfies $S_2^{(2)}[m : m] = E_{m-1}$ (every unordered $\{m, m\}$ cut uniquely places $q$ in one half, leaving an $(m-1)$-subset of $[2m-1]$). Thus spectator vanishing $\GM_2^{(q)}(\ket{\phi} \otimes \ket{0}_q) = 0$ reads:
+\begin{align*}
+\sum_{k=1}^{m-1} (u_k + u_{k+1}) E_k(\ket{\phi}) + u_m E_m(\ket{\phi}) &= 0 \qquad (q = 2m + 1 \text{ odd}), \\
+\sum_{k=1}^{m-2} (u_k + u_{k+1}) E_k(\ket{\phi}) + (u_{m-1} + u_m) E_{m-1}(\ket{\phi}) &= 0 \qquad (q = 2m \text{ even}).
+\end{align*}
+The functionals $E_1, \dots, E_K$ are linearly independent already on the $L'$-party GHZ stabilizer states $\ket{\mathrm{GHZ}_{s}} \otimes \ket{0}^{\otimes(L'-s)}$ ($s = L' - t$, $0 \le t \le K$): a $k$-subset $X \subset [L']$ has $S_2^{(2)}(X) = 1$ unless $X \cap [s] = \emptyset$ ($\binom{t}{k}$ subsets) or $[s] \subseteq X$ ($\binom{t}{k-s}$ subsets, which vanishes whenever $s > k$). Consequently, for $t = 1, \dots, K$, the differences $E_k(\ket{\mathrm{GHZ}_{L'}}) - E_k(\ket{\mathrm{GHZ}_{L'-t}})$ equal $\binom{t}{k}$ (except at $t = k = m$ for odd $q = 2m+1$, where it equals $\binom{m}{m} + 1 = 2$), forming a nonsingular lower-triangular $K \times K$ matrix with positive diagonal entries. Therefore every coefficient of $E_k$ must vanish: for odd $q = 2m+1$, $u_m = 0$ and $u_k + u_{k+1} = 0$ force $u_1 = \dots = u_m = 0$; for even $q = 2m$, $u_k + u_{k+1} = 0$ ($1 \le k \le m-1$) forces $u_r = (-1)^{r-1} u_1$.
+\end{proof}
+
+\section{Universal Positivity and Exact Collapse in the Semisimple Regime (\texorpdfstring{$p \nmid n$}{p does not divide n})}
+
+We now resolve the entire semisimple regime $p \nmid n$ for all primes $p \ge 2$, all $q \ge 2$, and all $n \ge 2$. By local Clifford equivalence~\eqref{eq:graph-state}, it suffices to consider an arbitrary weighted graph state $\ket{G}$ with symmetric zero-diagonal adjacency matrix $A \in \FF_p^{N \times N}$ and party assignment $P : \{1, \dots, N\} \to \{1, \dots, q\}$.
+
+\begin{lemma}[Alternating commutator identity and strictly even character rank]\label{lem:commutator}
+Let $p \ge 2$ be prime, $n \ge 2$ satisfy $p \nmid n$, and let $\FF_{p^m}$ be a finite extension of $\FF_p$ containing a primitive $n$-th root of unity $\zeta$. For every replica character $\chi = (\omega_1, \dots, \omega_{q-1}) \in \ZZ_n^{q-1}$ (setting $\omega_q := 0$), let $D_\chi := \operatorname{diag}\bigl(\zeta^{\omega_{P(1)}}, \dots, \zeta^{\omega_{P(N)}}\bigr) \in \mathrm{GL}_N(\FF_{p^m})$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Viewed as a linear operator on $\FF_{p^m}^{MN}$, the $\Gamma$-translation-invariant replica bilinear matrix $B = B_\Phi - T^T B_\Phi T$ in~\eqref{eq:B-matrix} is similar via the discrete Fourier transform $F \otimes I_N$ to the block-diagonal operator $\bigoplus_{\chi \in \ZZ_n^{q-1}} \widehat{B}(\chi)$ with $N \times N$ blocks
+\begin{equation}\label{eq:Bhat-chi}
+\widehat{B}(\chi) = A - D_\chi^{-1} A D_\chi, \qquad \widehat{B}(\chi)_{u,w} = A_{uw}\bigl(1 - \zeta^{\omega_{P(w)} - \omega_{P(u)}}\bigr).
+\end{equation}
+\item Left-multiplying by the invertible matrix $D_\chi$ yields the commutator
+\begin{equation}\label{eq:comm-id}
+D_\chi\, \widehat{B}(\chi) = D_\chi A - A D_\chi = [D_\chi, A],
+\end{equation}
+which is skew-symmetric with identically zero diagonal in \emph{every} characteristic (including $p=2$).
+\item Consequently, the rank $r_\chi := \rk_{\FF_{p^m}}(\widehat{B}(\chi)) = \rk_{\FF_{p^m}}([D_\chi, A])$ is \emph{even} for every $\chi \in \ZZ_n^{q-1}$, and $\rk_{\FF_p}(B) = \sum_{\chi \in \ZZ_n^{q-1}} r_\chi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $p \nmid n$, $n$ is invertible in $\FF_{p^m}$ and the discrete Fourier transform $F_{\chi, r} = \zeta^{-\chi \cdot r}$ on $\Gamma = \ZZ_n^{q-1}$ is invertible ($F^{-1} = M^{-1} F^\dagger$ with $M = n^{q-1} \in \FF_p^\times$). Acting on a Fourier mode $\hat{x}(\chi) = \sum_{r \in \Gamma} \zeta^{-\chi \cdot r} x^{(r)}$, the party-$k$ shift $\pi_k$ acts as multiplication by $\zeta^{\omega_k}$ (with $\omega_q = 0$ for $\pi_q = \mathrm{id}$), so $T$ acts on $\hat{x}(\chi)$ by $D_\chi$ and $T^T = T^{-1}$ acts by $D_\chi^{-1}$. Conjugating the linear operator $B = B_\Phi - T^T B_\Phi T$ by $F \otimes I_N$ gives $\bigoplus_{\chi \in \ZZ_n^{q-1}} \widehat{B}(\chi)$ with $\widehat{B}(\chi) = A - D_\chi^{-1} A D_\chi$, proving~(i). (As a bilinear form, Fourier congruence pairs $\hat{x}(-\chi)$ with $\hat{y}(\chi)$ via $B(x, y) = M^{-1} \sum_\chi \hat{x}(-\chi)^T \widehat{B}(\chi) \hat{y}(\chi)$, which we use in Theorem~\ref{thm:semisimple}(a).)
+
+For~(ii), $[D_\chi, A]_{u,w} = A_{uw}(\zeta^{\omega_{P(u)}} - \zeta^{\omega_{P(w)}})$ satisfies $[D_\chi, A]_{u,u} = 0$ and (since $A_{wu} = A_{uw}$) $[D_\chi, A]_{w,u} = -[D_\chi, A]_{u,w}$ in every characteristic $p \ge 2$. Every alternating (skew-symmetric, zero-diagonal) matrix over any field has even rank~\cite[Ch.~XV]{LangAlgebra}; since $D_\chi$ is invertible, $r_\chi = \rk_{\FF_{p^m}}(\widehat{B}(\chi)) = \rk_{\FF_{p^m}}([D_\chi, A]) \in 2\ZZ_{\ge 0}$. Because matrix rank is invariant under field extension $\FF_p \hookrightarrow \FF_{p^m}$, $\rk_{\FF_p}(B) = \rk_{\FF_{p^m}}(B) = \sum_\chi r_\chi$.
+\end{proof}
+
+\begin{lemma}[Odd-order kernel vanishing for $p=2$, odd $n$]\label{lem:odd-kernel}
+Let $p = 2$ and let $n \ge 3$ be odd. For every qubit graph state $\ket{G}$ and every $q \ge 2$, the replica quadratic form $Q_{\mathrm{tot}}$ in~\eqref{eq:replica-gauss} vanishes identically on $\ker_{\FF_2}(B)$.
+\end{lemma}
+
+\begin{proof}
+For any $u, w \in \ker_{\FF_2}(B)$, $Q_{\mathrm{tot}}(u + w) = Q_{\mathrm{tot}}(u) + Q_{\mathrm{tot}}(w) + u^T B w = Q_{\mathrm{tot}}(u) + Q_{\mathrm{tot}}(w) \pmod{2}$, so $Q_{\mathrm{tot}}$ restricts to an additive $\Gamma$-invariant functional on $\ker_{\FF_2}(B)$. Because $n$ is odd, $|\Gamma| = n^{q-1} \equiv 1 \pmod{2}$. Hence for every $v \in \ker_{\FF_2}(B)$,
+\[
+Q_{\mathrm{tot}}(v) \equiv |\Gamma|\, Q_{\mathrm{tot}}(v) = \sum_{\gamma \in \Gamma} Q_{\mathrm{tot}}(\gamma \cdot v) = Q_{\mathrm{tot}}\!\Bigl(\sum_{\gamma \in \Gamma} \gamma \cdot v\Bigr) \pmod{2}.
+\]
+The averaged vector $\bar{v} := \sum_{\gamma \in \Gamma} \gamma \cdot v$ is $\Gamma$-invariant (independent of the replica coordinate $r \in \Gamma$), so $T\bar{v} = \bar{v}$. Therefore $Q_{\mathrm{tot}}(\bar{v}) = \Phi(\bar{v}) - \Phi(T\bar{v}) = 0 \pmod{2}$.
+\end{proof}
+
+\begin{lemma}[Sector coarsening and partition-lattice M\"obius inversion]\label{lem:partition-mobius}
+Suppose $S_n^{(k)}(\tau)$ obeys a character-sum representation
+\begin{equation}\label{eq:sector-sum-law}
+S_n^{(|\tau|)}(\tau) = \frac{1}{(n-1) n^{|\tau|-2}} \sum_{\chi \in \ZZ_n^{q-1} :\, \tau \preceq \Pi(\chi)} f(\chi)
+\end{equation}
+for every set partition $\tau$ of $\{1, \dots, q\}$ with $|\tau| \ge 2$, where $\Pi(\chi)$ is the equal-phase partition of $\{1, \dots, q\}$ defined by $i \sim j \iff \omega_i = \omega_j$ ($\omega_q := 0$) and $f(\chi) \in \RR$ satisfies $f(0) = 0$. Then whenever $2 \le n < q$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item Setting $B(\sigma) := \sum_{\chi : \Pi(\chi) = \sigma} f(\chi)$ (with $B(\sigma) = 0$ for $|\sigma| > n$ or $|\sigma| = 1$), $S_n^{(q)}$ admits the exact state-independent, prime-independent reduction onto $\le n$-party multi-entropies
+\begin{equation}\label{eq:mobius-reduction}
+S_n^{(q)} = \sum_{2 \le |\tau| \le n} \Biggl(\sum_{\substack{\sigma \preceq \tau \\ 2 \le |\sigma| \le n}} \mu_{\mathcal{P}_q}(\sigma, \tau)\Biggr) n^{|\tau| - q}\, S_n^{(|\tau|)}(\tau),
+\end{equation}
+where $\mu_{\mathcal{P}_q}$ is the M\"obius function of the set-partition lattice $\mathcal{P}_q$ (ordered by refinement $\sigma \preceq \tau$).
+\item When $n = q - 1$, all $(q-1)$-party terms cancel identically in $S_{q-1}^{(q)} - \frac{1}{q-1} S_{q-1}^{(q-1)}[2:1^{q-2}]$. Consequently, every permutation-symmetric genuine multi-entropy $\GM_{q-1}^{(q)} = S_{q-1}^{(q)} + \sum_{\lambda} c_\lambda S_{q-1}^{(|\lambda|)}[\lambda]$ (summed over $2 \le |\lambda| \le q-1$) whose spectator vanishing forces $c_{[2:1^{q-2}]} = -\frac{1}{q-1}$ collapses to a state-independent rational linear combination of multi-entropies on at most $q - 2$ parties.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:sector-sum-law}, for every partition $\sigma \in \mathcal{P}_q$ with $2 \le |\sigma| \le n$,
+\[
+g(\sigma) := (n-1) n^{|\sigma|-2} S_n^{(|\sigma|)}(\sigma) = \sum_{\tau \succeq \sigma,\; 2 \le |\tau| \le n} B(\tau),
+\]
+since $|\Pi(\chi)| \le n$ for every $\chi \in \ZZ_n^{q-1}$ by the pigeonhole principle, and $B(\{1,\dots,q\}) = f(0) = 0$. Because the subposet $\{2 \le |\sigma| \le n\}$ is order-convex in $\mathcal{P}_q$, inverting this upper-triangular relation yields $B(\sigma) = \sum_{\tau \succeq \sigma,\, |\tau| \ge 2} \mu_{\mathcal{P}_q}(\sigma, \tau)\, g(\tau)$ for every $2 \le |\sigma| \le n$. Summing over all $\sigma$ with $2 \le |\sigma| \le n$ and dividing by $(n-1) n^{q-2}$ gives~\eqref{eq:mobius-reduction}.
+
+For~(ii), when $n = q - 1$, each $(q-1)$-block partition $\tau$ has shape $[2 : 1^{q-2}]$ and is a minimal element among $\{2 \le |\sigma| \le q-1\}$, so its coefficient in~\eqref{eq:mobius-reduction} is $\mu_{\mathcal{P}_q}(\tau, \tau)\, (q-1)^{-1} = \frac{1}{q-1}$. Subtracting $\frac{1}{q-1} S_{q-1}^{(q-1)}[2:1^{q-2}]$ cancels every $(q-1)$-party term identically, leaving only $|\tau| \le q-2$. (Under the standard genuine-multi-entropy normalization where $S_{q-1}^{(q-1)}$ is not identically a linear combination of $\le (q-2)$-party entropies on general $(q-1)$-party pure states, evaluating on any spectator state $\ket{\phi}_{1 \dots q-1} \otimes \ket{0}_q$ yields $S_{q-1}^{(q)} = S_{q-1}^{(q-1)}(\ket{\phi})$, while the $q-1$ partitions of shape $[2:1^{q-2}]$ merging party~$q$ with one of $\{1, \dots, q-1\}$ each yield $S_{q-1}^{(q-1)}(\ket{\phi})$ and all remaining mergers reduce to $\le (q-2)$-party entropies of $\ket{\phi}$, forcing $1 + (q-1) c_{[2:1^{q-2}]} = 0$, i.e., $c_{[2:1^{q-2}]} = -\frac{1}{q-1}$.)
+\end{proof}
+
+\begin{theorem}[Universal positivity and exact low-index collapse for $p \nmid n$]\label{thm:semisimple}
+Let $p \ge 2$ be any prime, $q \ge 2$, $n \ge 2$ satisfy $p \nmid n$, and let $\ket{\psi}$ be any pure $q$-party $p$-dit stabilizer state locally Clifford equivalent to a weighted graph state $\ket{G}$ with adjacency matrix $A \in \FF_p^{N \times N}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{(Strict positivity and exact character-rank formula)} Over a splitting field $\FF_{p^m}$ containing a primitive $n$-th root of unity $\zeta$,
+\begin{align}\label{eq:semisimple-Z}
+Z_n^{(q)}(\ket{\psi}) &= +p^{-\frac{1}{2} \sum_{\chi \in \ZZ_n^{q-1}} \rk_{\FF_{p^m}}([D_\chi, A])} > 0, \nonumber\\
+S_n^{(q)}(\ket{\psi}) &= \frac{1}{2(n-1) n^{q-2}} \sum_{\chi \in \ZZ_n^{q-1}} \rk_{\FF_{p^m}}\bigl([D_\chi, A]\bigr).
+\end{align}
+\item \textbf{(Exact universal low-index collapse)} Whenever $2 \le n < q$ and $p \nmid n$, $S_n^{(q)}(\ket{\psi})$ obeys the exact partition-M\"obius reduction~\eqref{eq:mobius-reduction} onto at most $n$ parties, and every collapse identity whose derivation uses only the sector-coarsening law~\eqref{eq:sector-sum-law} (including the Gaussian low-index collapse identities of~\cite{CamargoIizukaNishida2026} to at most $\min(n, q-2)$ parties) holds with identical state-independent rational coefficients. Consequently, every pure qubit stabilizer state ($p=2$) at every odd $n < q$ obeys~\eqref{eq:q4-n3-id} at $(q=4, n=3)$ and~\eqref{eq:q5-n3-id} at $(q=5, n=3)$, proving the Akella--Iizuka--Miyata conjecture~\cite{AkellaIizukaMiyata2026} across the entire semisimple regime $p \nmid n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Because $p \nmid |\Gamma| = n^{q-1}$, Maschke's theorem decomposes $V := \FF_p^{MN}$ into a $Q_{\mathrm{tot}}$-orthogonal direct sum of $\FF_p[\Gamma]$-isotypic components indexed by Frobenius orbits $\mathcal{O} \subset \ZZ_n^{q-1}$ (under the additive action $\chi \mapsto p\chi$), paired with their contragredient orbits $-\mathcal{O}$:
+\[
+V = V_{\mathrm{triv}} \;\oplus\; \bigoplus_{\{\mathcal{O}, -\mathcal{O}\},\; \mathcal{O} \ne -\mathcal{O}} (V_{\mathcal{O}} \oplus V_{-\mathcal{O}}) \;\oplus\; \bigoplus_{\mathcal{O} = -\mathcal{O},\; \chi \ne -\chi} V_{\mathcal{O}} \;\oplus\; \bigoplus_{\chi = -\chi \ne 0} V_\chi.
+\]
+Hence the quadratic Gauss sum~\eqref{eq:replica-gauss} factorizes over these $Q_{\mathrm{tot}}$-orthogonal summands, and we evaluate each type explicitly:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \emph{Trivial character ($\chi = 0$):} On $V_{\mathrm{triv}}$, every vector is replica-constant ($Tv = v$), so $Q_{\mathrm{tot}}|_{V_{\mathrm{triv}}} \equiv 0$, $r_0 = 0$, and the sum over $V_{\mathrm{triv}}$ equals $+p^N$.
+\item \emph{Non-self-conjugate orbit pair ($\mathcal{O} \ne -\mathcal{O}$):} Writing $d := |\mathcal{O}|$, the bilinear form $B$ pairs $V_{\mathcal{O}}$ and $V_{-\mathcal{O}}$ non-degenerately modulo their radicals while $B|_{V_{\mathcal{O}}} \equiv 0$ and $B|_{V_{-\mathcal{O}}} \equiv 0$ (since $\chi + \chi' \ne 0$ for all $\chi, \chi' \in \mathcal{O}$). Hence $Q_{\mathrm{tot}}|_{V_{\mathcal{O}}} \equiv 0$: for odd $p$ this follows immediately from $Q_{\mathrm{tot}}(v) = 2^{-1} B(v, v) = 0$; for $p = 2$ (odd $|\Gamma|$), $B|_{V_{\mathcal{O}}} \equiv 0$ implies that $Q_{\mathrm{tot}}$ restricts to an additive $\Gamma$-invariant functional on $V_{\mathcal{O}}$, and because $\sum_{\gamma \in \Gamma} \gamma \cdot v = 0$ on every nontrivial isotypic component $V_{\mathcal{O}}$, we obtain $Q_{\mathrm{tot}}(v) \equiv |\Gamma| Q_{\mathrm{tot}}(v) = Q_{\mathrm{tot}}(\sum_{\gamma \in \Gamma} \gamma \cdot v) = Q_{\mathrm{tot}}(0) = 0 \pmod{2}$ (and identically on $V_{-\mathcal{O}}$). Thus the non-degenerate quotient splits into $d r_\chi$ hyperbolic planes over $\FF_p$, each contributing Gauss sum $+p$, while the radical contributes $p^{\dim \ker}$ (by Lemma~\ref{lem:odd-kernel} for $p=2$, and automatically for odd $p$ since $Q_{\mathrm{tot}}$ has no linear term). Total contribution: $+p^{2dN - d r_\chi} = +p^{\dim_{\FF_p}(V_{\mathcal{O}} \oplus V_{-\mathcal{O}}) - \frac{1}{2}\sum_{\chi \in \mathcal{O} \cup (-\mathcal{O})} r_\chi}$.
+\item \emph{Self-conjugate Frobenius orbit ($\mathcal{O} = -\mathcal{O}$ with $\chi \ne -\chi$):} Here $-\chi = p^k \chi$ for a minimal $k \ge 1$, so $|\mathcal{O}| = 2k$ is even and $E := \FF_{p^{2k}}$ is a separable quadratic extension of $K := \FF_{p^k}$ with Frobenius involution $\bar{z} := z^{p^k}$. Under Fourier isomorphism $V_{\mathcal{O}} \cong E^N$, the matrix $\widehat{B}(\chi) = A - D_\chi^{-1} A D_\chi$ is $E/K$-Hermitian ($\widehat{B}(\chi)^\dagger = \widehat{B}(\chi)$, since $\overline{\zeta} = \zeta^{-1}$) with zero diagonal and rank $r_\chi$. By Parseval's identity, $B(x, y) = M^{-1} \sum_{\chi'} \hat{x}(-\chi')^T \widehat{B}(\chi') \hat{y}(\chi')$; on the orbit $\mathcal{O}$ of size $2k$, $h(\hat{x}) := \hat{x}^\dagger \widehat{B}(\chi) \hat{x}$ lies in $K$, so $\sum_{j=0}^{2k-1} h(\hat{x})^{p^j} = 2 \Tr_{K/\FF_p}(h(\hat{x}))$. Multiplying by $2^{-1}$ in $Q_{\mathrm{tot}}(x) = 2^{-1} B(x, x)$ cancels the factor of~$2$ for odd $p$ and gives the unified formula
+\[
+Q_{\mathcal{O}}(\hat{x}) = \Tr_{K/\FF_p}\bigl(M^{-1}\, \hat{x}^\dagger \widehat{B}(\chi) \hat{x}\bigr) \qquad (\forall \hat{x} \in E^N,\;\; \text{every prime } p \ge 2),
+\]
+where for $p = 2$, $M = n^{q-1} \equiv 1 \pmod{2}$ gives $M^{-1} = 1$, and $Q_{\mathcal{O}}$ equals $\Tr_{K/\FF_2}(\hat{x}^\dagger \widehat{B}(\chi) \hat{x})$ because both quadratic forms share the exact same polarization $\Tr_{E/\FF_2}(\hat{x}^\dagger \widehat{B}(\chi) \hat{y})$ and vanish identically on all spanning lines $E e_u$. Over $E/K$ in \emph{every} characteristic $p \ge 2$, any nonzero Hermitian matrix $H = H^\dagger$ attains a nonzero value $v^\dagger H v \in K^\times$: if $H_{uu} \ne 0$ for some $u$, take $v = e_u$; if all diagonal entries vanish and $H_{uw} \ne 0$, surjectivity of the trace $\Tr_{E/K} : E \to K$ provides $z \in E$ with $\Tr_{E/K}(z) \ne 0$, and setting $v = e_u + H_{uw}^{-1} z\, e_w$ gives $v^\dagger H v = \Tr_{E/K}(z) \in K^\times$. By surjectivity of the finite-field norm $N_{E/K} : E^\times \to K^\times$, rescaling $v$ absorbs both $v^\dagger H v$ and $M^{-1} \in \FF_p^\times \subseteq K^\times$, so induction on $E v \oplus (E v)^\perp$ diagonalizes $M^{-1} \widehat{B}(\chi)$ to $\operatorname{diag}(I_{r_\chi}, 0)$ over $E$. Each diagonal unit $y_j \overline{y_j} = y_j^{p^k+1}$ has single-variable Gauss sum $\sum_{y \in \FF_{p^{2k}}} \omega_p^{\Tr_{K/\FF_p}(y^{p^k+1})} = 1 + (p^k+1)\sum_{t \in K^\times} \omega_p^{\Tr_{K/\FF_p}(t)} = -p^k$, while on the radical $\ker \widehat{B}(\chi)$ the form $Q_{\mathcal{O}}(\hat{x}) = \Tr_{K/\FF_p}(M^{-1}\hat{x}^\dagger \widehat{B}(\chi) \hat{x})$ vanishes identically, contributing $+p^{2k(N - r_\chi)}$. Because $r_\chi$ is \emph{even} by Lemma~\ref{lem:commutator}(iii), $(-p^k)^{r_\chi} = +p^{k r_\chi} > 0$, giving total factor $+p^{2kN - k r_\chi} = +p^{\dim_{\FF_p}(V_{\mathcal{O}}) - \frac{1}{2}\sum_{\chi \in \mathcal{O}} r_\chi}$.
+\item \emph{Real nontrivial character ($\chi = -\chi \ne 0$):} This occurs only when $p$ is odd and $n$ is even, with $\omega_k \in \{0, n/2\}$, so $D_\chi = \operatorname{diag}(+I_X, -I_{X^c})$ for a bipartition $\{X, X^c\}$. Then $\widehat{B}(\chi) = 2\bigl(\begin{smallmatrix} 0 & A_{X, X^c} \\ A_{X, X^c}^T & 0 \end{smallmatrix}\bigr)$ is bipartite over $\FF_p$, so $Q_{\mathrm{tot}}|_{V_\chi}$ splits into $\frac{1}{2}r_\chi = \rk_{\FF_p}(A_{X, X^c})$ hyperbolic planes over $\FF_p$, contributing $+p^{N - \frac{1}{2}r_\chi}$.
+\end{enumerate}
+Multiplying all positive factors together and dividing by $p^{MN}$ proves~\eqref{eq:semisimple-Z}.
+
+\medskip
+\noindent\emph{Part (b).} Fix a weighted graph state $\ket{G}$ and party assignment $P$. For any set partition $\tau$ of $\{1, \dots, q\}$ into $k := |\tau| \ge 2$ blocks, merging parties within each block restricts the replica characters $\chi \in \ZZ_n^{q-1}$ to the subgroup of characters constant on every block of $\tau$, i.e., those satisfying $\tau \preceq \Pi(\chi)$; for every such $\chi$, all parties merged into the same block of $\tau$ already carry the same phase in $D_\chi$, so $D_\chi$ and hence $f(\chi) := \frac{1}{2}\rk_{\FF_{p^m}}([D_\chi, A])$ remain identically unchanged under coarsening by $\tau$. Applying~\eqref{eq:semisimple-Z} to every merged state therefore verifies~\eqref{eq:sector-sum-law} with $f(0) = 0$. Lemma~\ref{lem:partition-mobius} immediately yields~\eqref{eq:mobius-reduction} and $(q-1)$-party cancellation at $n = q - 1$. Because the bosonic Gaussian Fourier determinant sum~\cite[Eq.~(17)]{CamargoIizukaNishida2026} satisfies the identical sector-coarsening law~\eqref{eq:sector-sum-law} (with $f(\chi) = \frac{1}{2}\log(\det H(\chi)/\det R)$), every collapse identity derivable from~\eqref{eq:sector-sum-law} (including~\eqref{eq:q4-n3-id} and~\eqref{eq:q5-n3-id}) holds with the exact same rational coefficients for every prime-$p$ stabilizer state with $p \nmid n$.
+\end{proof}
+
+\section{Exact Modular Defect of \texorpdfstring{$\ket{\Psi_4}$}{Psi\_4} and Minimal Six-Qubit Refutation at \texorpdfstring{$(p=2, q=5, n=4)$}{(p=2, q=5, n=4)}}
+
+We now turn to the modular regime $p \mid n$ ($n \ge 3$), where Maschke's theorem fails because $x^n - 1$ has repeated roots over $\FF_p$. The central object is the six-qudit unit-weight linear cluster state
+\begin{equation}\label{eq:P6-def}
+\ket{P_6}^{(p)} := p^{-3} \sum_{x_0,\dots,x_5 \in \FF_p} \omega_p^{x_0 x_1 + x_1 x_2 + x_2 x_3 + x_3 x_4 + x_4 x_5} \ket{x_0, x_1, x_2, x_3, x_4, x_5},
+\end{equation}
+a path graph of $5$ edges ($0\text{--}1\text{--}2\text{--}3\text{--}4\text{--}5$). We equip $\ket{P_6}^{(p)}$ with two nested party partitions:
+\begin{itemize}[leftmargin=2em]
+\item the \emph{four-party core} $\ket{\Psi_4}^{(p)}$: $A_0 = \{0, 5\}$, $A_1 = \{1, 4\}$, $A_2 = \{2\}$, $A_3 = \{3\}$;
+\item the \emph{five-party witness} $\ket{\Phi_5}^{(p)}$: $A = \{0, 5\}$, $B = \{1\}$, $C = \{2\}$, $D = \{3\}$, $E = \{4\}$ (so merging $(B, E)$ in $\ket{\Phi_5}^{(p)}$ produces $\ket{\Psi_4}^{(p)}$).
+\end{itemize}
+
+\begin{theorem}[Modular rank defect of $\ket{\Psi_4}$ and minimal six-qubit refutation]\label{thm:modular}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{(Exact modular defect for $p \ge 2$ and $n \ge 2$)} For every prime $p \ge 2$ and integer $n \ge 2$, the replica bilinear matrix $B_{\Psi_4}$ of the four-party six-qudit state $\ket{\Psi_4}^{(p)}$ has exact half-rank
+\begin{equation}\label{eq:psi4-exact-rank}
+\frac{1}{2}\rk_{\FF_p}(B_{\Psi_4}) = 3n^3 - 2n^2 - n - \ind_{p \mid n}\,(n-1)(n-2),
+\end{equation}
+which produces the modular entropy jump
+\begin{equation}\label{eq:psi4-entropy-jump}
+\Delta S_n^{(4)}\bigl(\ket{\Psi_4}^{(p)}\bigr) := S_n^{(4)}\bigl(\ket{\Psi_4}^{(p)}\bigr) - S_n^{(4)}\bigl(\ket{\Psi_4}^{(\text{semi})}\bigr) = -\ind_{p \mid n}\,\frac{n-2}{n^2}.
+\end{equation}
+In particular, the modular jump vanishes identically at $n=2$ and is strictly negative for every $n \ge 3$ with $p \mid n$.
+
+\item \textbf{(Exhaustive five-qubit stability and minimal six-qubit refutation at $(p=2, q=5, n=4)$)}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+\item Every pure five-qubit stabilizer state (one qubit per party; exhaustively verified over all $34$ isomorphism classes of five-qubit graph states, covering all $1{,}024$ labeled five-qubit graphs by $S_5$ permutation symmetry, with Gauss sign $+1$ certified across all $34 \times 51 = 1{,}734$ merged $5$-, $4$-, $3$-, and $2$-party partitions) satisfies the exact five-party collapse identity $\Delta_{\mathrm{Gauss}}^{(5,4)} = 0$.
+\item At the sharp minimal qubit count $N = 6$, the linear cluster state $\ket{\Phi_5}^{(2)}$ has positive replica partition function $Z_4^{(5)}(\ket{\Phi_5}^{(2)}) = +2^{-606} > 0$ ($\mathrm{Arf}=0$, $Q_{\mathrm{tot}}|_{\ker} \equiv 0$), agrees with its semisimple value on $50$ of the $51$ party partitions, differs by $-\frac{1}{8}$ solely on the single four-party merger $(B, E) \mapsto \ket{\Psi_4}^{(2)}$, and strictly refutes five-party Gaussian collapse for every $b \in \RR$:
+\begin{equation}\label{eq:p6-anomaly}
+\GM_4^{(5)}(b) - \Bigl(b + \frac{3}{32}\Bigr)\partial_b \GM_4^{(5)} = \Delta_{\mathrm{Gauss}}^{(5,4)}\bigl(\ket{\Phi_5}^{(2)}\bigr) = +\frac{1}{32}\log 2 \ne 0.
+\end{equation}
+\item \textbf{(Impossibility of any affine or linear collapse formula over $\RR$)} Across the five qubit graph states $\{\ket{\mathrm{GHZ}_3}, \ket{\mathrm{GHZ}_5}, \ket{P_5}, \ket{C_5}, \ket{\Phi_5}^{(2)}\}$ (rows $2$--$6$ of Table~\ref{tab:six-states}, which together with $\ket{\mathrm{Bell}_5}$ form a nonsingular $6 \times 6$ matrix $M$ of determinant $\det M = \frac{25}{512} \ne 0$), the integer dual vector $w = (0, -10, 3, -5, 2, 5)$ satisfies $w^T M = (\frac{5}{32}, 0, 0, 0, 0, 0)$. Together with $\ket{0}^{\otimes 5}$ and $S_5$-symmetrization, no state-independent affine or linear combination over $\RR$ of two-, three-, and four-party multi-entropies (symmetric or asymmetric) can reproduce $S_4^{(5)}$ or $\GM_4^{(5)}(b)$ across pure qubit stabilizer states.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Label the $n^3$ replicas by $r = (r_1, r_2, r_3) \in \ZZ_n^3$, with translation operators $(\tau_k f)(r) := f(r + e_k)$ ($k = 1, 2, 3$) and party shifts $\pi_{A_0} = \mathrm{id}$, $\pi_{A_1} = \tau_1$, $\pi_{A_2} = \tau_2$, and $\pi_{A_3} = \tau_3$. Because the graph $P_6$ is bipartite with bipartition $\{0, 2, 4\} \sqcup \{1, 3, 5\}$, the $6n^3 \times 6n^3$ replica bilinear matrix $B_{\Psi_4}$ has the block-off-diagonal form $\bigl(\begin{smallmatrix} 0 & K \\ K^T & 0 \end{smallmatrix}\bigr)$, where $K$ maps $(x_1, x_3, x_5)$ to $(x_0, x_2, x_4)$, so $\frac{1}{2}\rk_{\FF_p}(B_{\Psi_4}) = \rk_{\FF_p}(K)$. We reduce $K$ in three elementary steps:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \emph{Leaf elimination of $x_0, x_5 \in A_0$:} Variable $x_0$ couples only to $x_1$ via $(1 - \tau_1) x_1$, and $x_5$ couples only to $x_4$ via $(1 - \tau_1) x_4$. Since $\rk_{\FF_p}(1 - \tau_1) = n^3 - n^2$ on $\FF_p^{\ZZ_n^3}$ for every prime $p$, eliminating these two blocks contributes $2(n^3 - n^2)$ to $\rk_{\FF_p}(K)$ and restricts $x_1 = x_1(r_2, r_3)$ and $x_4 = x_4(r_2, r_3)$ to be independent of $r_1$.
+\item \emph{Elimination of $x_1, x_4 \in A_1$:} On $r_1$-independent functions $x_1(r_2, r_3)$, the edge $(1,2)$ couples $x_1$ to $x_2$ via $\sum_{r_2, r_3} x_1(r_2, r_3) (1 - \tau_2)\bigl(\sum_{r_1} x_2(r_1, r_2, r_3)\bigr)$. Similarly, the edge $(3,4)$ couples $x_4(r_2, r_3)$ to $x_3$ via $(1 - \tau_3)\bigl(\sum_{r_1} x_3(r_1, r_2, r_3)\bigr)$. Each operator has exact rank $n^2 - n$ over every $\FF_p$, contributing $2(n^2 - n)$ to $\rk_{\FF_p}(K)$ and constraining $(x_2, x_3)$ to the subspaces
+\begin{align*}
+U_2 &:= \Bigl\{x_2 \in \FF_p^{\ZZ_n^3} : \sum_{r_1 \in \ZZ_n} x_2(r_1, r_2, r_3) = f(r_3)\Bigr\}, \\
+U_3 &:= \Bigl\{x_3 \in \FF_p^{\ZZ_n^3} : \sum_{r_1 \in \ZZ_n} x_3(r_1, r_2, r_3) = g(r_2)\Bigr\},
+\end{align*}
+each of dimension $\dim_{\FF_p} U_2 = \dim_{\FF_p} U_3 = n^3 - n^2 + n$.
+\item \emph{Exact rank of the remaining edge $(2,3)$ on $U_2 \times U_3$:} The final edge induces the bilinear pairing $\langle x_2, \mathcal{D} x_3 \rangle := \sum_{r \in \ZZ_n^3} x_2(r) (\mathcal{D} x_3)(r)$ where $\mathcal{D} := 1 - \tau_2^{-1}\tau_3$. Its right kernel is $K_3 := U_3 \cap \mathcal{D}^{-1}(U_2^\perp)$. By definition of $U_2$, its orthogonal complement in $\FF_p^{\ZZ_n^3}$ is the $(n^2 - n)$-dimensional space of $r_1$-independent functions with zero $r_2$-sum:
+\[
+U_2^\perp = \Bigl\{\alpha(r_2, r_3) \in \FF_p^{\ZZ_n^2} : \sum_{r_2 \in \ZZ_n} \alpha(r_2, r_3) = 0 \;\; \forall r_3 \in \ZZ_n\Bigr\}.
+\]
+An element $\alpha \in U_2^\perp$ lies in $\operatorname{im}(\mathcal{D})$ if and only if $\alpha$ also sums to zero along every cyclic diagonal $r_2 + r_3 \equiv s \pmod{n}$. Define
+\[
+W := \Bigl\{\alpha \in \FF_p^{\ZZ_n^2} : \sum_{r_2} \alpha(r_2, r_3) = 0 \;\forall r_3,\quad \sum_{r_2 + r_3 \equiv s} \alpha(r_2, r_3) = 0 \;\forall s\Bigr\}.
+\]
+The $2n$ linear equations defining $W$ obey exactly one dependency over every field $\FF_p$ (both totals equal $\sum_{r_2, r_3} \alpha(r_2, r_3)$; any dual relation $c_{r_3} + d_{r_2 + r_3} = 0$ for all $r_2, r_3$ forces $c_{r_3}$ constant and $d_s = -c$), so $\dim_{\FF_p} W = n^2 - (2n - 1) = (n-1)^2$.
+
+Next, for any $x_3 \in U_3$ solving $\mathcal{D} x_3 = \alpha \in W$, summing both sides over $r_1 \in \ZZ_n$ (using $\mathcal{D} \circ \sum_{r_1} = \sum_{r_1} \circ \mathcal{D}$ and $r_1$-independence of $\alpha$) yields the single master equation
+\begin{equation}\label{eq:master-modular}
+g(r_2) - g(r_2 - 1) = n \cdot \alpha(r_2, r_3) \pmod{p}.
+\end{equation}
+The homogeneous kernel $\ker(\mathcal{D}) \cap U_3$ consists of functions $x_3(r_1, r_2, r_3) = h(r_1, r_2 + r_3)$ whose $r_1$-sum $\sum_{r_1} h(r_1, s)$ is independent of $s$ (a single constant), so $\dim_{\FF_p}(\ker(\mathcal{D}) \cap U_3) = n^2 - (n - 1) = n^2 - n + 1$ for every prime $p$.
+\begin{itemize}[leftmargin=1.5em]
+\item If $p \nmid n$, then $n \in \FF_p^\times$ is invertible, so~\eqref{eq:master-modular} forces $\alpha(r_2, r_3) = n^{-1}(g(r_2) - g(r_2 - 1))$ to be \emph{independent of $r_3$}. Conversely, every $r_3$-independent $\alpha(r_2) \in W$ (a subspace of dimension $n - 1$, characterized by $\sum_{r_2} \alpha(r_2) = 0$) is realized by choosing $y : \ZZ_n \to \FF_p$ with $y(r_2) - y(r_2 - 1) = \alpha(r_2)$ and setting $x_3(r_1, r_2, r_3) := y(r_2)$, which obeys $\mathcal{D} x_3 = y(r_2) - y(r_2 - 1) = \alpha(r_2)$ and $\sum_{r_1} x_3 = n\, y(r_2) =: g(r_2)$, hence $x_3 \in U_3$. Therefore $\dim_{\FF_p} K_3 = (n^2 - n + 1) + (n - 1) = n^2$, and $\rk_{\FF_p}(\mathcal{D}|_{U_2 \times U_3}) = (n^3 - n^2 + n) - n^2 = n(n-1)^2$.
+\item If $p \mid n$, then $n \equiv 0 \pmod{p}$, so~\eqref{eq:master-modular} imposes \emph{no constraint on $\alpha \in W$}. Indeed, for \emph{every} $\alpha \in W$, pick any solution $x_3^{(0)}(r_2, r_3)$ to $\mathcal{D} x_3^{(0)} = \alpha$ on $\ZZ_n^2$ and set $x_3(r_1, r_2, r_3) := x_3^{(0)}(r_2, r_3)$ independent of $r_1$; since $p \mid n$, $\sum_{r_1 \in \ZZ_n} x_3 = n\, x_3^{(0)} \equiv 0 \pmod{p}$, so $x_3 \in U_3$ automatically. Thus all $(n-1)^2$ dimensions of $W$ survive, giving $\dim_{\FF_p} K_3 = (n^2 - n + 1) + (n-1)^2 = n^2 + (n-1)(n-2)$ and $\rk_{\FF_p}(\mathcal{D}|_{U_2 \times U_3}) = n(n-1)^2 - (n-1)(n-2) = (n-1)(n^2 - 2n + 2)$.
+\end{itemize}
+\end{enumerate}
+Adding $2(n^3 - n^2) + 2(n^2 - n)$ to $\rk_{\FF_p}(\mathcal{D}|_{U_2 \times U_3})$ gives~\eqref{eq:psi4-exact-rank}; dividing by $(n-1) n^2$ gives~\eqref{eq:psi4-entropy-jump}. (Because $B_{\Psi_4}$ is bipartite of block-off-diagonal form $\bigl(\begin{smallmatrix} 0 & K \\ K^T & 0 \end{smallmatrix}\bigr)$, every non-degenerate pair is hyperbolic and $Q_{\mathrm{tot}}|_{\ker} \equiv 0$, so $Z_n^{(4)}(\ket{\Psi_4}^{(p)}) = +p^{-\rk_{\FF_p}(K)} > 0$ unconditionally for every prime $p$ and every $n \ge 2$.)
+
+\medskip
+\noindent\emph{Part (b).} For~(i), every five-qubit pure stabilizer state is locally Clifford equivalent to one of the $1{,}024$ labeled five-qubit graph states, which fall into $34$ graph isomorphism classes (and $4$ connected local-complementation orbits~\cite{Hein2004}). Exhaustive exact verification over all $34$ classes in \texttt{scripts/verify\_zero\_float.py} certifies both Gauss sign $+1$ across every single one of the $34 \times 51 = 1{,}734$ merged $5$-, $4$-, $3$-, and $2$-party partitions (via symplectic Gram--Schmidt reduction, with zero exceptions) and $\Delta_{\mathrm{Gauss}}^{(5,4)} = 0$ identically.
+
+For~(ii), exhaustive comparison of all $51$ nontrivial party partitions of $\ket{\Phi_5}^{(2)}$ against their semisimple ($\FF_5$) character sums in \texttt{scripts/verify\_zero\_float.py} certifies that $50$ of the $51$ partitions agree identically with their semisimple values, while the sole differing partition is the four-party merger $(B, E) = \{\{0\},\{1,4\},\{2\},\{3\}\}$. This merger produces $\ket{\Psi_4}^{(2)}$, whose modular jump at $n=4$ is $-\frac{4-2}{4^2} = -\frac{1}{8}$ by~\eqref{eq:psi4-entropy-jump}. Substituting into~\eqref{eq:q5-n4-id} yields $\Delta_{\mathrm{Gauss}}^{(5,4)}(\ket{\Phi_5}^{(2)}) = 0 - \frac{1}{4}\bigl(-\frac{1}{8}\bigr) = +\frac{1}{32}$ in base-$2$ logarithms (i.e., $+\frac{1}{32}\log 2$). Symplectic Gram--Schmidt reduction confirms $Q_{\mathrm{tot}}|_{\ker} \equiv 0$, $\mathrm{Arf} = 0$, and $Z_4^{(5)}(\ket{\Phi_5}^{(2)}) = +2^{-606} > 0$.
+
+For~(iii), suppose an arbitrary (not necessarily $S_5$-symmetric) real affine identity $S_4^{(5)} = c_0 + \sum_{2 \le |\tau| \le 4} c_\tau S_4^{(|\tau|)}(\tau)$ ($c_0, c_\tau \in \RR$) held on all pure qubit stabilizer states. Evaluating on $\ket{0}^{\otimes 5}$ forces $c_0 = 0$. Averaging the identity over all $5! = 120$ party permutations $\sigma \in S_5$ (using $S_5$-invariance of $S_4^{(5)}$ and closure of qubit stabilizer states under party permutations) produces a symmetric real linear relation $S_4^{(5)} = \bar{c}_1 P_{2111} + \bar{c}_2 P_{311} + \bar{c}_3 P_{221} + \bar{c}_4 P_{41} + \bar{c}_5 P_{32}$ ($\bar{c}_k \in \RR$). Table~\ref{tab:six-states} lists the exact rational vectors for the six named qubit graph states; taking the $w$-weighted combination with $w = (0, -10, 3, -5, 2, 5)$ (certified in Python and checked over $\QQ$ from the hard-coded integer matrix in \nolinkurl{SixQubitRefutation.lean}) yields $\frac{5}{32} = w^T M (1, -\bar{c}_1, \dots, -\bar{c}_5)^T = 0$, a contradiction.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact base-$2$ rational five-party R\'enyi-$4$ entropy vectors at $(p=2, q=5, n=4)$ for six named qubit graph states ($\det M = \frac{25}{512}$, dual vector $w = (0, -10, 3, -5, 2, 5)$ giving $w^T M = (\frac{5}{32}, 0, 0, 0, 0, 0)$).}
+\label{tab:six-states}
+\smallskip
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+State ($N$ qubits) & $S_4^{(5)}$ & $P_{2111}$ & $P_{311}$ & $P_{221}$ & $P_{41}$ & $P_{32}$ & $\Delta_{\mathrm{Gauss}}^{(5,4)}$ \\
+\midrule
+$\ket{\mathrm{Bell}_5}$ ($N=5$) & $1$ & $9$ & $7$ & $12$ & $2$ & $6$ & $0$ \\
+$\ket{\mathrm{GHZ}_3}$ ($N=5$) & $5/4$ & $47/4$ & $39/4$ & $33/2$ & $3$ & $9$ & $0$ \\
+$\ket{\mathrm{GHZ}_5}$ ($N=5$) & $85/64$ & $105/8$ & $25/2$ & $75/4$ & $5$ & $10$ & $0$ \\
+$\ket{P_5}$ ($N=5$) & $157/64$ & $183/8$ & $37/2$ & $127/4$ & $5$ & $18$ & $0$ \\
+$\ket{C_5}$ ($N=5$, $[[5,1,3]]$) & $165/64$ & $195/8$ & $20$ & $135/4$ & $5$ & $20$ & $0$ \\
+$\ket{\Phi_5}^{(2)} = \ket{P_6}$ ($N=6$) & $101/32$ & $115/4$ & $45/2$ & $40$ & $6$ & $22$ & $+1/32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Higher-Party Modular Refutation Family \texorpdfstring{$\ket{\Phi_q}$}{Phi\_q} and Same-Prime Impossibility}
+
+Theorem~\ref{thm:modular}(a) extends modular collapse failure beyond $(p=2, q=5, n=4)$ to odd primes and higher party counts using unit-weight tree graph states. For $q \ge 5$, define the $(q+1)$-qudit unit-weight tree graph state $\ket{\Phi_q}^{(p)}$ by taking the six-vertex path $0\text{--}1\text{--}2\text{--}3\text{--}4\text{--}5$ and attaching $m := q - 5 \ge 0$ leaves $L_1, \dots, L_m$ to vertex~$2$, with $q$-party partition $A_0 = \{0, 5\}$, $A_1 = \{1\}$, $A_2 = \{2\}$, $A_3 = \{3\}$, $A_4 = \{4\}$, and $A_{4+j} = \{L_j\}$ ($1 \le j \le m$). Similarly, for $q \ge 4$, define the $(q+2)$-qudit tree state $\ket{\Psi_q}^{(p)}$ by attaching $q - 4$ leaves $L_1, \dots, L_{q-4}$ to vertex~$2$ of the four-party core $\ket{\Psi_4}^{(p)}$. Below, a subscript~$6$ on a $k$-party state (such as $\ket{\mathrm{GHZ}_4}_6$, $\ket{C_4}_6$, $\ket{\mathrm{GHZ}_5}_6$, $\ket{\mathrm{Link}_3}_6$) denotes padding with $6 - k$ unentangled single-qudit spectators to $q=6$ parties, and $\ket{\mathrm{Link}_3} := C_4(1,1,1,2)$ denotes the four-qutrit weighted four-cycle.
+
+\begin{theorem}[Modular collapse failure and same-prime affine impossibility across primes and higher $q$]\label{thm:higher-q}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item \textbf{(Qutrit refutation and same-prime affine impossibility at $(p=3, q=4, n=3)$)} On the four-party unit-weight six-qutrit state $\ket{\Psi_4}^{(3)}$, all $13$ two- and three-party mergers match their semisimple values, while~\eqref{eq:psi4-entropy-jump} gives $\Delta S_3^{(4)} = -\frac{1}{9}$, yielding
+\[
+\GM_3^{(4)}(a) - \Bigl(\frac{1}{9} - a\Bigr) I_{3,3} = -\frac{1}{9}\log 3 \ne 0 \qquad (\forall a \in \RR).
+\]
+Moreover, across the four unit-weight qutrit graph states $\ket{\mathrm{Bell}_4}^{(3)}$, $\ket{\mathrm{GHZ}_4}^{(3)}$, $\ket{C_4}^{(3)}$, and $\ket{\Psi_4}^{(3)}$, the $4 \times 4$ matrix $M_4$ of $(S_3^{(4)}, T_{211}, U, V)$ has exact determinant $\det M_4 = \frac{8}{27} \ne 0$, and the integer dual vector $w_4 = (0, -1, 7, -4)$ satisfies $w_4^T M_4 = (\frac{4}{9}, 0, 0, 0)$, ruling out any state-independent affine or linear collapse formula over $\RR$ for pure qutrit stabilizer states at $(q=4, n=3)$. Likewise, the four-qutrit weighted four-cycle $C_4(1,1,1,p-1)$ (reproducing the link state of~\cite{ChangGoswamiIizukaMiyata2026} and~\cite[Eq.~(71)]{CamargoIizukaNishida2026} at $p=3$) has $\Delta_{\mathrm{Gauss}}^{(4,3)} = -\frac{2}{9}\log 3$ at $p=3$ and $\Delta_{\mathrm{Gauss}}^{(4,3)} = 0$ for every prime $p \ne 3$ (by Theorem~\ref{thm:semisimple}).
+
+\item \textbf{(All-$q$ leaf-scaling law and prime-independent $\le 3$-party mergers on $\ket{\Psi_q}^{(p)}$)} For every $q \ge 4$, every prime $p$, and every $n \ge 2$, the $(q+2)$-qudit tree state $\ket{\Psi_q}^{(p)}$ obeys the exact modular entropy jump
+\begin{equation}\label{eq:psiq-jump}
+\Delta S_n^{(q)}\bigl(\ket{\Psi_q}^{(p)}\bigr) = -\ind_{p \mid n}\,\frac{n - 2}{n^{q - 2}},
+\end{equation}
+while every merger of $\ket{\Psi_q}^{(p)}$ into at most $3$ parties has \emph{zero} modular jump (prime-independent replica rank). In particular, at $(p=3, n=3)$, for \emph{every} $q \ge 4$, $S_3^{(q)}(\ket{\Psi_q}^{(3)})$ violates the semisimple M\"obius reduction~\eqref{eq:mobius-reduction} to $\le 3$-party multi-entropies by $-\frac{1}{3^{q-2}}\log 3 \ne 0$.
+
+\item \textbf{(Six-party qubit anomaly and same-prime affine impossibility at $(p=2, q=6, n=4)$ and $(p=3, q=6, n=3)$)}
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+\item From Lemma~\ref{lem:partition-mobius}~\eqref{eq:mobius-reduction}, the six-party $n=4$ semisimple/Gaussian collapse residual for $K_6 := S_4^{(6)} - \frac{1}{5}S_4^{(5)}[2:1^4]$ is explicitly
+\begin{align}\label{eq:delta-gauss-64}
+\Delta_{\mathrm{Gauss}}^{(6,4)} &:= S_4^{(6)} - \frac{1}{5} S_4^{(5)}[2:1^4] + \frac{7}{80} S_4^{(4)}[3:1^3] + \frac{3}{80} S_4^{(4)}[2^2:1^2] \nonumber\\
+&\quad - \frac{9}{160} S_4^{(3)}[4:1^2] - \frac{1}{64} S_4^{(3)}[3:2:1] - \frac{1}{160} S_4^{(3)}[2^3] \nonumber\\
+&\quad + \frac{3}{64} S_4^{(2)}[5:1] + \frac{3}{320} S_4^{(2)}[4:2] + \frac{1}{160} S_4^{(2)}[3:3].
+\end{align}
+On the seven-qubit six-party unit-weight tree state $\ket{\Phi_6}^{(2)}$ at $(p=2, q=6, n=4)$, among all $202$ party partitions ($k = 6, 5, 4, 3, 2$) only two mergers carry a nonzero modular jump relative to their semisimple ($\FF_5$) values: the five-party merger $(A_1, A_4)$ ($\Delta = -\frac{1}{32}$) and the four-party merger $\{(A_1, A_4), (A_2, A_5)\}$ ($\Delta = -\frac{1}{8}$). Evaluating~\eqref{eq:delta-gauss-64} gives
+\begin{equation}\label{eq:phi6-264-anomaly}
+\Delta_{\mathrm{Gauss}}^{(6,4)}\bigl(\ket{\Phi_6}^{(2)}\bigr) = -\frac{1}{5}\Bigl(-\frac{1}{32}\Bigr) + \frac{3}{80}\Bigl(-\frac{1}{8}\Bigr) = +\frac{1}{640}\log 2 \ne 0
+\end{equation}
+(while $\Delta_{\mathrm{Gauss}}^{(6,4)}(\ket{C_6}) = -\frac{1}{32}\log 2$ and $\Delta_{\mathrm{Gauss}}^{(6,4)} = 0$ on $\ket{\mathrm{Bell}_6}$, $\ket{\mathrm{GHZ}_4}_6$, $\ket{C_4}_6$, $\ket{\mathrm{GHZ}_5}_6$, and $\ket{\mathrm{GHZ}_6}$).
+\item No state-independent affine or linear combination over $\RR$ of any $\le 4$-party multi-entropies can reproduce the six-party genuine subtraction $K_6 := S_n^{(6)} - \frac{1}{5}S_n^{(5)}[2:1^4]$ at either $(p=2, q=6, n=4)$ or $(p=3, q=6, n=3)$. Explicitly, against all eight $\le 4$-party shape sums $([3:1^3], [2^2:1^2], [4:1^2], [3:2:1], [2^3], [5:1], [4:2], [3:3])$:
+\begin{itemize}[leftmargin=1.5em]
+\item at $(p=2, q=6, n=4)$, the six qubit graph states $\ket{\mathrm{GHZ}_4}_6$, $\ket{C_4}_6$, $\ket{\mathrm{GHZ}_5}_6$, $\ket{\mathrm{GHZ}_6}$, $\ket{C_6}$, and $\ket{\Phi_6}^{(2)}$ with integer dual vector $(20, -10, -28, 10, -5, 10)$ annihilate all eight $\le 4$-party shape sums while evaluating to $+\frac{11}{64} \ne 0$ on $K_6$;
+\item at $(p=3, q=6, n=3)$, the eight qutrit graph states $\ket{\mathrm{GHZ}_3}_6$, $\ket{\mathrm{GHZ}_4}_6$, $\ket{\mathrm{GHZ}_5}_6$, $\ket{\mathrm{GHZ}_6}$, $\ket{C_6}$, $\ket{\mathrm{Link}_3}_6$, $\ket{\Phi_6}^{(3)}$, and $\ket{\Psi_6}^{(3)}$ with integer dual vector $(-724,\allowbreak -1626,\allowbreak 2124,\allowbreak -636,\allowbreak -60,\allowbreak 51,\allowbreak 756,\allowbreak -408)$ annihilate all eight $\le 4$-party shape sums while evaluating to $+\frac{376}{135} \ne 0$ on $K_6$.
+\end{itemize}
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} The modular jump $\Delta S_3^{(4)}(\ket{\Psi_4}^{(3)}) = -\frac{1}{9}$ follows from Theorem~\ref{thm:modular}(a), and prime-independence of all $13$ two- and three-party mergers follows from Part~(b) below (and is explicitly verified against $p=7$ in \texttt{scripts/verify\_zero\_float.py}). The exact base-$3$ rows of $(S_3^{(4)}, T_{211}, U, V)$ for $\ket{\mathrm{Bell}_4}^{(3)}$, $\ket{\mathrm{GHZ}_4}^{(3)}$, $\ket{C_4}^{(3)}$, and $\ket{\Psi_4}^{(3)}$ are $(1, 5, 2, 2)$, $(\frac{13}{9}, 8, 4, 3)$, $(\frac{19}{9}, \frac{32}{3}, 4, 5)$, and $(\frac{29}{9}, \frac{50}{3}, 6, 8)$, giving $\det M_4 = \frac{8}{27}$ and $w_4^T M_4 = (\frac{4}{9}, 0, 0, 0)$ for $w_4 = (0, -1, 7, -4)$; combined with $\ket{0}^{\otimes 4}$ and $S_4$-symmetrization, this rules out any real affine/linear collapse formula (checked over $\QQ$ in \nolinkurl{SixQubitRefutation.lean}). The $p \ne 3$ vanishing of $C_4(1,1,1,p-1)$ is an immediate instance of Theorem~\ref{thm:semisimple}(b).
+
+\medskip
+\noindent\emph{Part (b).} On $\ket{\Psi_q}^{(p)}$, each leaf $L_j \in A_{3+j}$ ($1 \le j \le m := q-4$) attaches only to vertex $2 \in A_2$, contributing $\sum_{r \in \ZZ_n^{q-1}} x_{L_j}(r)\bigl(x_2(r) - x_2(r + e_2 - e_{3+j})\bigr)$. Eliminating the $m$ leaf variables sequentially imposes $\tau_2 x_2 = \tau_{3+j} x_2$ for $j = 1, \dots, m$ with telescoping half-rank $(n^{q-1} - n^{q-2}) + \dots + (n^4 - n^3) = n^{q-1} - n^3$ independent of $p$, forcing $x_2(r) = \tilde{x}_2(r_1, R_2, r_3)$ to depend on $(r_2, r_4, \dots, r_{q-1})$ solely through the combined coordinate $R_2 := r_2 + r_4 + \dots + r_{q-1} \pmod{n}$. Next, eliminating $x_0, x_5 \in A_0$ contributes $2(n^{q-1} - n^{q-2})$ independently of $p$ and restricts $x_1, x_4$ to be independent of $r_1$. On $r_1$-independent $x_1$, edge $(1,2)$ couples $x_1$ to $(1 - \tau_{R_2})\sum_{r_1} \tilde{x}_2(r_1, R_2, r_3)$ (rank $n^2 - n$, independent of $p$), forcing $\tilde{x}_2 \in U_2$ on the single three-torus $(r_1, R_2, r_3)$. On $r_1$-independent $x_4$, edge $(3,4)$ couples $x_4$ to $(1 - \tau_3)\sum_{r_1} x_3$ (rank $n^{q-2} - n^{q-3}$, independent of $p$), restricting $x_3$ to satisfy $\sum_{r_1} x_3(r_1, r_2, r_3, r_4, \dots, r_{q-1}) = g(r_2, r_4, \dots, r_{q-1})$. Finally, changing coordinates from $(r_2, r_4, \dots, r_{q-1})$ to $(R_2, r_4, \dots, r_{q-1})$ (leaving $r_4, \dots, r_{q-1}$ invariant under $\tau_2^{-1}\tau_3$, which shifts $R_2 \mapsto R_2 - 1$ and $r_3 \mapsto r_3 + 1$) and summing over $(r_4, \dots, r_{q-1}) \in \ZZ_n^m$ expresses the final edge $(2,3)$ pairing directly as $\langle \tilde{x}_2, (1 - \tau_{R_2}^{-1}\tau_3)\bar{x}_3 \rangle$ on $\ZZ_n^3$, where
+\[
+\bar{x}_3(r_1, R_2, r_3) := \sum_{r_4, \dots, r_{q-1} \in \ZZ_n} x_3\bigl(r_1, R_2 - r_4 - \dots - r_{q-1}, r_3, r_4, \dots, r_{q-1}\bigr).
+\]
+Because $\sum_{r_1} \bar{x}_3(r_1, R_2, r_3) = \sum_{r_4,\dots,r_{q-1}} g(R_2 - \sum_j r_j, r_4, \dots, r_{q-1}) =: \bar{g}(R_2)$ depends solely on $R_2$, and the map $x_3 \mapsto \bar{x}_3$ is surjective onto $U_3$ over \emph{every} field $\FF_p$ (realizing any $\bar{x}_3 \in U_3$ on the single slice $r_4 = \dots = r_{q-1} = 0$ and zero elsewhere, with no division by $n$), the rank of the final edge $(2,3)$ is identically $\rk_{\FF_p}(\mathcal{D}|_{U_2 \times U_3})$. Hence the modular half-rank drop of $\ket{\Psi_q}^{(p)}$ is identically $-(n-1)(n-2)$ independent of $q \ge 4$. Dividing by the $q$-party normalization $(n-1) n^{q-2}$ proves~\eqref{eq:psiq-jump}.
+
+We now prove rigorously that every merger $\tau$ of $\ket{\Psi_q}^{(p)}$ into $|\tau| \le 3$ blocks has prime-independent replica half-rank $\rk_{\FF_p}(K)$ for all $q \ge 4$, all primes $p$, and all $n \ge 2$. First, observe that every biadjacency submatrix $M$ of a forest (tree) is \emph{totally unimodular}: any cycle in the bipartite graph of nonzero entries of a square submatrix $M$ would yield a cycle in the forest, so the bipartite graph of $M$ is a forest and iterative Laplace expansion along degree-$1$ vertices gives $\det M \in \{-1, 0, +1\}$; hence $\rk_{\FF_p}(M)$ is independent of $p$.
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case $|\tau| = 2$ (bipartition $B_0 \sqcup B_1$):} With $\pi_{B_0} = \mathrm{id}$ and $\pi_{B_1} = \tau_1$ on $\ZZ_n$, an inter-block edge $(u, v)$ connecting an even-side vertex $u \in \{0, 2, 4\}$ to an odd-side vertex $v \in \{1, 3, 5\}$ carries $(1 - \tau_1)$ if $u \in B_0, v \in B_1$ and $(1 - \tau_1^{-1}) = -\tau_1^{-1}(1 - \tau_1)$ if $u \in B_1, v \in B_0$. Applying the invertible diagonal rescaling $x_u \mapsto -\tau_1 x_u$ on even-side vertices $u \in \{0, 2, 4\} \cap B_1$ (invertible over $\ZZ$, hence over every $\FF_p$) converts every inter-block entry to $(1 - \tau_1)$, so $K = (1 - \tau_1) \otimes K_{\text{inter}}$ has rank $(n - 1)\rk_{\FF_p}(K_{\text{inter}})$, which is prime-independent by total unimodularity of the forest biadjacency matrix $K_{\text{inter}}$.
+
+\item \emph{Case $|\tau| = 3$ (blocks $B_0, B_1, B_2$ on $\ZZ_n^2$, with $\pi_{B_0} = \mathrm{id}$, $\pi_{B_1} = \tau_1$, $\pi_{B_2} = \tau_2$):} First reduce all leaves attached to vertex~$2$: any leaf in the same block $B(2)$ as vertex~$2$ is an internal local $CZ$ gate (eliminated), and any two leaves $L_i, L_j$ in the same block $B \ne B(2)$ share identical shifts $\pi_B$ on vertex~$2$, so replacing $x_{L_i} \mapsto x_{L_i} + x_{L_j}$ decouples $L_j$. Thus at most one leaf remains in each of the two blocks $\ne B(2)$. There are three exhaustive subcases according to how many blocks the four core parties $\{A_0, A_1, A_2, A_3\}$ occupy:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+\item \emph{Core occupies $1$ block; the other two blocks hold only leaves $L_1, L_2$:} By $S_3$ symmetry, place the entire core $\{0, \dots, 5\}$ in $B_0$ ($\mathrm{id}$), $L_1 \in B_1$ ($\tau_1$), and $L_2 \in B_2$ ($\tau_2$). Every core edge is an internal $CZ$ gate inside $B_0$. Eliminating $x_{L_1}$ via $(1 - \tau_1) x_2$ (rank $n^2 - n$) restricts $x_2 = \tilde{x}_2(r_2)$, and eliminating $x_{L_2}$ via $(1 - \tau_2)\tilde{x}_2(r_2)$ contributes rank $n - 1$ over every $\FF_p$ (total half-rank $n^2 - 1$, prime-independent).
+
+\item \emph{Core occupies $2$ blocks; the third block holds only a leaf $L$:} By $S_3$ block-relabeling symmetry, place vertex~$2$ in $B_0$ ($\mathrm{id}$), the other core block in $B_1$ ($\tau_1$), and leaf $L$ in $B_2$ ($\tau_2$). Eliminating $x_L$ via $(1 - \tau_2) x_2$ (rank $n^2 - n$) restricts $x_2(r_1, r_2) = \tilde{x}_2(r_1)$ to be independent of $r_2$. If a second leaf $L'$ resides in $B_1$, eliminating $x_{L'}$ via $(1 - \tau_1)\tilde{x}_2(r_1)$ (rank $n-1$) forces $\tilde{x}_2$ constant, decoupling vertex~$2$ from all core edges and leaving a $2$-block forest (prime-independent by Case $|\tau|=2$). Otherwise, apply first the invertible rescaling $x_u \mapsto -\tau_1 x_u$ on even-side vertices $u \in \{0, 4\} \cap B_1$ (leaving vertex~$2 \in B_0$ untouched) so every remaining inter-block edge carries $(1 - \tau_1)$, and then apply the unimodular $\mathrm{GL}_n(\ZZ)$ contragredient change of basis along the $r_2$-coordinate to all non-vertex-$2$ core variables: let $S \in \mathrm{GL}_n(\ZZ)$ have row~$0$ equal to $(1, 1, \dots, 1)$ and rows $1, \dots, n-1$ equal to $e_1, \dots, e_{n-1}$ ($\det S = +1$ over $\ZZ$, hence invertible over \emph{every} $\FF_p$, including $p \mid n$). Setting $y_v := (I_n \otimes S) x_v$ for $v \in \{1, 3, 5\}$ and $z_u := (I_n \otimes (S^{-1})^T) x_u$ for $u \in \{0, 4\}$ leaves every non-vertex-$2$ edge diagonal across $j \in \{0, \dots, n-1\}$ ($z_u^T ((1-\tau_1) \otimes I_n) y_v = x_u^T ((1-\tau_1) \otimes I_n) x_v$), while $\tilde{x}_2(r_1)$ couples exclusively to slice $j = 0$ via $\sum_{r_1} \tilde{x}_2(r_1)(1-\tau_1) y_v(r_1, 0)$. Hence $K$ block-diagonalizes over every $\FF_p$ into slice $j=0$ (rank $(n-1)\rk_{\FF_p}(K_{\text{core}})$) plus $n-1$ copies of slices $j=1,\dots,n-1$ (total rank $(n-1)^2 \rk_{\FF_p}(K_{\text{core}\setminus\{2\}})$), both prime-independent by total unimodularity.
+
+\item \emph{Core occupies all $3$ blocks (exactly one of the $\binom{4}{2} = 6$ core pairs merged):} If leaves reside in \emph{both} blocks $\ne B(2)$, eliminating them forces $x_2$ to be constant on all of $\ZZ_n^2$, decoupling vertex~$2$ completely and leaving two disjoint components $\{0, 1\}$ (one edge, carrying $0$ or $1 - \sigma$ of rank $n^2 - n$) and $3\text{--}4\text{--}5$ (two edges: if either edge is internal, at most one inter-block edge remains; if all three vertices lie in distinct blocks, eliminating leaf $x_5$ via $(1 - \sigma_1) x_4$ of rank $n^2 - n$ restricts $x_4$ to $\ker(1 - \sigma_1)$, whereupon edge $(3,4)$ acts via $(1 - \sigma_2)\sum_{\text{orbit}} x_3$ of rank $n - 1$ over every $\FF_p$). It therefore suffices to check all $6$ core mergers with $0$ or $1$ leaf $L$ on vertex~$2$:
+\begin{enumerate}[label=\arabic*.,leftmargin=1.8em]
+\item \emph{$(A_2, A_3)$ ($B_0=\{0,5\}, B_1=\{1,4\}, B_2=\{2,3\}$):} Edge $(2,3)$ is an internal $CZ$ gate, splitting the graph into $3\text{--}4\text{--}5$ (eliminating $x_5$ restricts $x_4 = \tilde{x}_4(r_2)$, then $(3,4)$ has rank $n-1$) and $0\text{--}1\text{--}2$ (+ optional leaf $L$): with no leaf it mirrors $3\text{--}4\text{--}5$; with $L \in B_0$ ($x_2 = \tilde{x}_2(r_1)$) or $L \in B_1$ ($\tau_1^{-1}\tau_2 x_2 = x_2$), the $(1,2)$ pairing with $\tilde{x}_1(r_2)$ vanishes identically over every $\FF_p$.
+\item \emph{$(A_0, A_1)$ ($B_0=\{0,1,4,5\}, B_1=\{2\}, B_2=\{3\}$):} Internal $CZ$ gates $(0,1),(4,5)$ leave the length-$3$ path $1\text{--}2\text{--}3\text{--}4$. Eliminating $x_1, x_4 \in B_0$ (rank $2(n^2-n)$) restricts $x_2 = \tilde{x}_2(r_2)$ and $x_3 = \tilde{x}_3(r_1)$ (an optional leaf $L \in B_0$ is redundant; $L \in B_2$ forces $\tilde{x}_2$ constant with rank $n-1$). The remaining middle edge $(2,3)$ pairs $\sum_{r_1, r_2} \tilde{x}_2(r_2)\bigl(\tilde{x}_3(r_1) - \tilde{x}_3(r_1-1)\bigr) = (\sum_{r_2} \tilde{x}_2) \cdot 0 \equiv 0$ identically over every $\FF_p$.
+\item \emph{$(A_1, A_2)$ ($B_0=\{0,5\}, B_1=\{1,2,4\}, B_2=\{3\}$):} Internal $CZ$ gate $(1,2)$ leaves isolated edge $(0,1)$ (rank $n^2-n$) and the length-$3$ path $2\text{--}3\text{--}4\text{--}5$. Eliminating $x_5 \in B_0$ (rank $n^2-n$) restricts $x_4 = \tilde{x}_4(r_2)$, and eliminating $\tilde{x}_4$ via $(3,4)$ (rank $n-1$) restricts $x_3$ to $U_3' := \{x_3 \in \FF_p^{\ZZ_n^2} : \sum_{r_1} x_3(r_1, r_2) = \mathrm{const}\}$ ($\dim U_3' = n^2 - n + 1$). Edge $(2,3)$ pairs $x_2$ with $(1 - \tau_1^{-1}\tau_2) x_3$: with no leaf on~$2$, every $x_3(r_1, r_2) = h(r_1 + r_2) \in \ker(1 - \tau_1^{-1}\tau_2)$ has constant $r_1$-sum $\sum_s h(s)$ over every $\FF_p$, so $\ker(1 - \tau_1^{-1}\tau_2) \subseteq U_3'$ unconditionally and the rank is $(n^2 - n + 1) - n = (n-1)^2$; with leaf $L \in B_2$ ($(1-\tau_1^{-1}\tau_2) x_2 = 0$) or $L \in B_0$ ($x_2 = \tilde{x}_2(r_2)$ paired with $(1-\tau_2)\sum_{r_1} x_3 = 0$), edge $(2,3)$ vanishes identically over every $\FF_p$.
+\item \emph{$(A_1, A_3)$ ($B_0=\{0,5\}, B_1=\{1,3,4\}, B_2=\{2\}$):} Internal $CZ$ gate $(3,4)$ leaves isolated edge $(4,5)$ and path $0\text{--}1\text{--}2\text{--}3$. Eliminating $x_3 \in B_1$ imposes $(1 - \tau_1^{-1}\tau_2) x_2 = 0$ (rank $n^2 - n$), which identically annihilates the parallel edge $(1,2)$ pairing $x_1(1 - \tau_1^{-1}\tau_2) x_2 \equiv 0$, decoupling $(0,1)$ (rank $n^2-n$); any optional leaf $L \in B_1$ is redundant, while $L \in B_0$ acts via $(1-\tau_2)$ on $\ker(1-\tau_1^{-1}\tau_2) \cong \FF_p^{\ZZ_n}$ with prime-independent rank $n-1$.
+\item \emph{$(A_0, A_2)$ ($B_0=\{0,2,5\}, B_1=\{1,4\}, B_2=\{3\}$):} Eliminating $x_0 \in B_0$ imposes $(1-\tau_1) x_1 = 0$ (rank $n^2-n$), which identically annihilates edge $(1,2)$ ($\langle x_1, (1-\tau_1) x_2 \rangle = \langle (1-\tau_1^{-1}) x_1, x_2 \rangle \equiv 0$), leaving the length-$3$ path $2\text{--}3\text{--}4\text{--}5$. Eliminating $x_5, x_4$ again restricts $x_3 \in U_3'$, and edge $(2,3)$ pairs $x_2$ with $(1-\tau_2) x_3$: with no leaf, every $h(r_1) \in \ker(1-\tau_2)$ has constant $r_1$-sum, so $\ker(1-\tau_2) \subseteq U_3'$ gives rank $(n-1)^2$ over every $\FF_p$; with leaf $L \in B_2$ ($(1-\tau_2) x_2 = 0$) or $L \in B_1$ ($x_2 = \tilde{x}_2(r_2)$), edge $(2,3)$ vanishes identically.
+\item \emph{$(A_0, A_3)$ ($B_0=\{0,3,5\}, B_1=\{1,4\}, B_2=\{2\}$):} Eliminating $x_5 \in B_0$ imposes $(1-\tau_1) x_4 = 0$ (rank $n^2-n$), identically annihilating edge $(3,4)$ and leaving the length-$3$ path $0\text{--}1\text{--}2\text{--}3$. Eliminating $x_0, x_1$ restricts $x_2 \in U_2' := \{\sum_{r_1} x_2 = \mathrm{const}\}$, and eliminating $x_3 \in B_0$ via $(2,3)$ has $\ker(1-\tau_2) \subseteq U_2'$, giving rank $(n-1)^2$ and restricting $x_2 = h(r_1)$; an optional leaf $L \in B_0$ is redundant with $x_3$, while $L \in B_1$ acts on $h(r_1)$ via $(1-\tau_1^{-1}\tau_2) h(r_1) = h(r_1) - h(r_1 - 1)$ with prime-independent rank $n-1$.
+\end{enumerate}
+\end{enumerate}
+\end{itemize}
+This completes the proof that every $\le 3$-party merger of $\ket{\Psi_q}^{(p)}$ is prime-independent for all $q \ge 4$, $p$, and $n \ge 2$ (independently cross-checked across all $72$ 3-block-core, $42$ 2-block-core-plus-leaf, and $3$ 1-block-core-plus-two-leaf configurations for $n \in \{3, 4, 5\}$ and $p \in \{2, 3, 5, 7\}$ in \nolinkurl{scripts/verify_zero_float.py}).
+
+\medskip
+\noindent\emph{Part (c).} For~(i), applying~\eqref{eq:mobius-reduction} in Lemma~\ref{lem:partition-mobius} at $(q=6, n=4)$ separately to $S_4^{(6)}$ and to each of the $15$ five-party mergers $S_4^{(5)}(\rho)$ ($\rho$ of shape $[2:1^4]$) yields the exact $8$-shape coefficients in~\eqref{eq:delta-gauss-64} (in particular, each four-block partition $\tau$ of shape $[2^2:1^2]$ carries $+4^{4-6} = +\frac{1}{16}$ in $S_4^{(6)}$ and $+4^{4-5} = +\frac{1}{4}$ in each of its two $[2:1^4]$ refinements, giving net coefficient $\frac{1}{16} - \frac{2}{5}\cdot\frac{1}{4} = -\frac{3}{80}$ on the right-hand side, hence $+\frac{3}{80}$ in $\Delta_{\mathrm{Gauss}}^{(6,4)}$). Exhaustive comparison of all $202$ nontrivial party partitions of $\ket{\Phi_6}^{(2)}$ against their semisimple ($\FF_5$) character sums in \texttt{scripts/verify\_zero\_float.py} certifies that exactly two partitions differ from their semisimple values: merging $(A_1, A_4)$ yields $\ket{\Psi_5}^{(2)}$ with jump $-\frac{1}{32}$, and additionally merging $(A_2, A_5)$ contracts edge $(2, L_1)$ into a local $CZ$ gate inside $A_2$, yielding $\ket{\Psi_4}^{(2)}$ with jump $-\frac{1}{8}$, while all other $200$ partitions agree identically with their semisimple values (the script also evaluates the full $10$-term sum~\eqref{eq:delta-gauss-64} directly on $\ket{\Phi_6}^{(2)}$, $\ket{C_6}$, $\ket{\mathrm{Bell}_6}$, $\ket{\mathrm{GHZ}_4}_6$, $\ket{C_4}_6$, $\ket{\mathrm{GHZ}_5}_6$, and $\ket{\mathrm{GHZ}_6}$).
+
+For~(ii), at $(p=2, q=6, n=4)$ and $(p=3, q=6, n=3)$, evaluating any putative real affine relation $K_6 = c_0 + \sum_{2 \le |\tau| \le 4} c_\tau S_n^{(|\tau|)}(\tau)$ on $\ket{0}^{\otimes 6}$ forces $c_0 = 0$, and $S_6$-symmetrization reduces it to a real linear combination of the eight $\le 4$-party shape sums. All six qubit witness states at $(2,6,4)$ and all eight qutrit witness states at $(3,6,3)$ are bipartite graphs, hence have unconditionally positive replica partition functions $Z_n^{(k)} > 0$. Exact rational verification in \texttt{scripts/verify\_zero\_float.py} (with both full rational tables printed in Appendix~\ref{app:q6-matrices}, and rational dual-vector checking on the hard-coded integer matrix in \nolinkurl{SixQubitRefutation.lean} for $(p=2, q=6, n=4)$) confirms that the stated integer dual vectors annihilate all eight $\le 4$-party columns while evaluating to $+\frac{11}{64} \ne 0$ at $(2,6,4)$ and $+\frac{376}{135} \ne 0$ at $(3,6,3)$ on $K_6$, yielding a contradiction in both cases.
+\end{proof}
+
+\section{Three-Layer Verification Summary and Formalization Scope}
+
+Every computational and finite-field certificate in this paper is backed by an open-source MIT companion repository (tag \texttt{v1.0.0}) at
+\begin{center}
+\url{https://github.com/lluiseriksson/stabilizer-genuine-multientropy-collapse-lean4}
+\end{center}
+with three automated companion layers:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item \textbf{Exact rational verifier} (\nolinkurl{scripts/verify_zero_float.py}, run with \texttt{python3 -O -W error}): performs all finite-field linear algebra, symplectic Gram--Schmidt Gauss-sum evaluation, and rational determinants exclusively using exact integers and \texttt{fractions.Fraction} (passing a syntactic zero-float self-AST check \texttt{AST=(0, 0, 0, 0, 0)} with zero floating-point literals, zero \texttt{float}/\texttt{complex} calls, zero floating-point library imports, and zero source-level \texttt{/} operators), together with unconditional \texttt{RuntimeError} assertions, $4$ edge-case soundness regressions, and $20$ deterministic brute-force cross-checks of \texttt{symplectic\_gauss\_sum\_f2} (dimensions $4, 6, 8$ with randomly generated linear terms, exercising all three signs $\{-1, 0, +1\}$).
+\item \textbf{Adversarial numerical and tensor-contraction suite} (\nolinkurl{tests/test_adversarial.py}, run with \texttt{pytest -q -W error}): $15$ parametrized \texttt{pytest} test cases (across $8$ test functions) verifying direct Hilbert-space statevector replica contractions (without $\FF_p$ rank shortcuts) to $<10^{-12}$ including $8$-copy $q=4, n=2$ contractions on non-CSS $K_4$ and $C_4$, local-Clifford invariance, direct bosonic Gaussian evaluation of the sector-law formula~\eqref{eq:q5-n4-id} (Remark~\ref{rem:eq37-typo}), and randomized stress tests across Theorems~\ref{thm:coxeter}--\ref{thm:higher-q}.
+\item \textbf{Companion Lean~4.36.0 library} (pure-\texttt{Init}, \nolinkurl{lean/StabilizerGM/}, built with \texttt{lake build --wfail}): $47$ public lemmas across $4$ modules, $100\%$ audited in \nolinkurl{lean/AuditAxioms.lean} with dependencies strictly confined to Lean's core axioms \texttt{[propext, Quot.sound]} (zero \texttt{sorry}, \texttt{Classical.choice}, or \texttt{native\_decide}). To be explicit about scope: the analytic proofs of Theorems~\ref{thm:coxeter}--\ref{thm:higher-q} and Lemmas~\ref{lem:commutator}--\ref{lem:partition-mobius} are mathematical proofs presented in Sections~3--6, not end-to-end mechanized in Lean; the Lean library independently machine-checks the discrete algebraic, combinatorial, and finite-arithmetic primitives (\texttt{GF4} commutativity, associativity, distributivity, Frobenius, and inverse laws, $[A,D]$ skew-symmetry and zero-diagonal identities, constructive finite pigeonhole, mod-$4$ parity identities, polynomial dimension-counting identities, $\ZZ_3^2$ and $\ZZ_4^2$ witness verification of $\mathcal{D} x_3^{(0)} \in W \setminus W_{\mathrm{indep}}$, and rational affine-impossibility deductions from the hard-coded integer entropy matrices certified by Python at $(2,5,4)$, $(3,4,3)$, and $(2,6,4)$).
+\end{enumerate}
+
+Table~\ref{tab:verification-scope} states the exact boundary between analytic proofs, exact Python/pytest checks, and the companion Lean~4.36.0 checks.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact correspondence between paper results and the three companion verification layers.}
+\label{tab:verification-scope}
+\smallskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+Result & Analytic Proof (Sections~3--6) & Exact Python / Pytest & Companion Lean~4.36.0 Checks \\
+\midrule
+Theorem~\ref{thm:coxeter} \& Cor.~\ref{cor:n2-gm} (Coxeter $n=2$) & Complete all-$q$, all-prime-$p$ $\ZZ_4$/Walsh proof + self-contained GHZ recurrence & Exact checks for $p \in \{2,3,5\}$, $q \le 5$ plus a $6$-party $10$-edge graph at $(p=2, q=6)$ + $K_4$ $\ZZ_4$ audit + direct 8-copy $q=4, n=2$ tensor contractions & Complement disjointness, mod-$4$ multiplicity/cancellation arithmetic, exponent-sum identity \\
+\midrule
+Theorem~\ref{thm:semisimple} \& Lemmas~\ref{lem:commutator}--\ref{lem:partition-mobius} (Semisimple $p \nmid n$) & Complete Maschke + $[D_\chi, A]$ + uniform Hermitian Gauss-sum + partition M\"obius proof & Exact $\FF_4$/$\FF_5$/$\FF_7$ commutator vs full $\FF_p$ rank, all-$p$ $C_4(1,1,1,p-1)$, random $q=4, n=3$ & \texttt{GF4} arithmetic, Frobenius, and inverse laws, $[A,D]$ skew/zero-diag, constructive finite pigeonhole, odd-modulus arithmetic, integer sector identities \\
+\midrule
+Theorem~\ref{thm:modular} ($\ket{\Psi_4}$ defect + minimal $6$-qubit $\ket{P_6}$) & Exact $\mathcal{D}|_{U_2 \times U_3}$ reduction + real affine dual impossibility & Exact $\ket{\Psi_4}$ ($n \le 6$), all $34$ $5$-qubit classes ($1{,}734/1{,}734$ partitions $\mathrm{sgn}=+1$), all $51$ $C_5$/$P_6$ partitions, $\det M = 25/512$, bosonic Gaussian Eq.~(37) & Polynomial dimension-counting identities in $n$, $\ZZ_3^2$/$\ZZ_4^2$ witness check $\mathcal{D}x_3^{(0)} \in W \setminus W_{\mathrm{indep}}$, $\QQ$-affine contradiction from hard-coded $M_{64}$ \\
+\midrule
+Theorem~\ref{thm:higher-q} ($\ket{\Psi_q}$, $\ket{\Phi_6}$ \& same-prime impossibility) & Exact leaf reduction + complete $\le 3$-party merger proof + dual-vector impossibility & All $13$ $\ket{\Psi_4}$ mergers, $72+42+3$ core-leaf checks ($n \le 5, p \le 7$), all $202$ $\ket{\Phi_6}$ partitions + full $\Delta_{\mathrm{Gauss}}^{(6,4)}$, dual vectors at $(3,4,3)$, $(2,6,4)$, $(3,6,3)$ & $\QQ$-affine contradictions from hard-coded integer matrices at $(3,4,3)$ and $(2,6,4)$ + algebraic factorization identity for $q=6, n=4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open Problems}\label{sec:open}
+
+Our results resolve the Coxeter ($n=2$) and semisimple ($p \nmid n$) regimes completely and establish sharp modular breakdown and affine-collapse impossibility at $(3,4,3)$, $(2,5,4)$, $(2,6,4)$, and $(3,6,3)$, sharpening three open questions:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{Remaining modular points ($p \mid n, n \ge 3$):} While Theorem~\ref{thm:higher-q}(b) proves that $\ket{\Psi_q}^{(3)}$ violates the specific semisimple M\"obius reduction~\eqref{eq:mobius-reduction} for every $q \ge 4$ at $(p=3, n=3)$, proving or refuting general affine/linear collapse over $\RR$ at remaining modular points (such as $(p=3, q=5, n=3)$, where our tested state family does not exclude an alternative collapse relation, higher $q \ge 7$ at $(p=2, n=4)$, and the boundary line $(q = n + 1, n = p \ge 5)$, where at $(q=6, n=5)$ Lemma~\ref{lem:partition-mobius} gives M\"obius coefficient $(1 - 2) 5^{-2} = -\frac{1}{25}$ on $[2^2:1^2]$ in $S_5^{(6)} - \frac{1}{5}S_5^{(5)}[2:1^4]$ so the jumps $-\frac{3}{5^3}$ and $-\frac{3}{5^2}$ of $\ket{\Phi_6}^{(5)}$ cancel identically) remains open. Constructing an intrinsic five-party modular core over $\FF_p$ for $p \ge 5$ is a natural next step.
+\item \emph{Universal positivity in the modular regime ($p \mid n, n \ge 3$):} Theorem~\ref{thm:coxeter} ($n=2$) and Theorem~\ref{thm:semisimple}(a) ($p \nmid n$) establish $Z_n^{(q)}(\ket{\psi}) > 0$ unconditionally for all pure prime-$p$ stabilizer states. In the modular regime $p \mid n$ ($n \ge 3$), all bipartite-graph cores such as $\ket{\Psi_4}$, all $1{,}734$ partitions across all $34$ five-qubit classes at $n=4$, and all tested random qubit and qutrit graph states yield $Z_n^{(q)} > 0$. Determining whether $Z_n^{(q)}(\ket{\psi}) > 0$ holds universally for all stabilizer states in the modular regime remains open.
+\item \emph{Composite local dimensions and replica limit $n \to 1$:} Extending the phase diagram to stabilizer states over finite rings $\ZZ_d$ ($d$ composite) or finite fields $\FF_{p^k}$, and understanding how the modular rank jumps at $p \mid n$ affect analytic continuation as $n \to 1$, remain intriguing directions for holographic and topological stabilizer states.
+\end{enumerate}
+
+\appendix
+\section{Exact Six-Party Entropy Matrices for Theorem~\ref{thm:higher-q}(c)(ii)}\label{app:q6-matrices}
+
+For complete self-contained reproducibility, Tables~\ref{tab:q6-264} and~\ref{tab:q6-363} record the exact rational vectors $\bigl(K_6, P_{3111}, P_{2211}, P_{411}, P_{321}, P_{222}, P_{51}, P_{42}, P_{33}\bigr)$ (where $K_6 := S_n^{(6)} - \frac{1}{5}S_n^{(5)}[2:1^4]$) for the six qubit states at $(p=2, q=6, n=4)$ and the eight qutrit states at $(p=3, q=6, n=3)$ used in Theorem~\ref{thm:higher-q}(c)(ii). All fourteen witness states are bipartite graphs and hence have unconditionally positive replica partition functions $Z_n^{(k)} > 0$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact base-$2$ rational rows at $(p=2, q=6, n=4)$. The integer dual vector $(20, -10, -28, 10, -5, 10)$ annihilates all eight $\le 4$-party columns while evaluating to $+\frac{11}{64} \ne 0$ on $K_6$.}
+\label{tab:q6-264}
+\smallskip
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+State & $K_6$ & $P_{3111}$ & $P_{2211}$ & $P_{411}$ & $P_{321}$ & $P_{222}$ & $P_{51}$ & $P_{42}$ & $P_{33}$ \\
+\midrule
+$\ket{\mathrm{GHZ}_4}_6$ & $-51/20$ & $97/4$ & $225/4$ & $31/2$ & $69$ & $18$ & $4$ & $14$ & $10$ \\
+$\ket{C_4}_6$ & $-15/4$ & $133/4$ & $329/4$ & $37/2$ & $95$ & $26$ & $4$ & $18$ & $14$ \\
+$\ket{\mathrm{GHZ}_5}_6$ & $-21/8$ & $205/8$ & $465/8$ & $35/2$ & $145/2$ & $75/4$ & $5$ & $15$ & $10$ \\
+$\ket{\mathrm{GHZ}_6}$ & $-679/256$ & $105/4$ & $945/16$ & $75/4$ & $75$ & $75/4$ & $6$ & $15$ & $10$ \\
+$\ket{C_6}$ & $-795/128$ & $111/2$ & $1083/8$ & $30$ & $162$ & $83/2$ & $6$ & $30$ & $26$ \\
+$\ket{\Phi_6}^{(2)}$ & $-4119/640$ & $58$ & $1129/8$ & $131/4$ & $166$ & $89/2$ & $7$ & $32$ & $25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact base-$3$ rational rows at $(p=3, q=6, n=3)$. The integer dual vector $(-724, -1626, 2124, -636, -60, 51, 756, -408)$ annihilates all eight $\le 4$-party columns while evaluating to $+\frac{376}{135} \ne 0$ on $K_6$.}
+\label{tab:q6-363}
+\smallskip
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+State & $K_6$ & $P_{3111}$ & $P_{2211}$ & $P_{411}$ & $P_{321}$ & $P_{222}$ & $P_{51}$ & $P_{42}$ & $P_{33}$ \\
+\midrule
+$\ket{\mathrm{GHZ}_3}_6$ & $-37/15$ & $67/3$ & $54$ & $13$ & $63$ & $17$ & $3$ & $12$ & $9$ \\
+$\ket{\mathrm{GHZ}_4}_6$ & $-124/45$ & $232/9$ & $181/3$ & $16$ & $72$ & $19$ & $4$ & $14$ & $10$ \\
+$\ket{\mathrm{GHZ}_5}_6$ & $-26/9$ & $250/9$ & $190/3$ & $55/3$ & $230/3$ & $20$ & $5$ & $15$ & $10$ \\
+$\ket{\mathrm{GHZ}_6}$ & $-239/81$ & $260/9$ & $65$ & $20$ & $80$ & $20$ & $6$ & $15$ & $10$ \\
+$\ket{C_6}$ & $-872/135$ & $172/3$ & $141$ & $30$ & $168$ & $131/3$ & $6$ & $30$ & $27$ \\
+$\ket{\mathrm{Link}_3}_6$ & $-188/45$ & $332/9$ & $278/3$ & $20$ & $108$ & $30$ & $4$ & $20$ & $16$ \\
+$\ket{\Phi_6}^{(3)}$ & $-539/81$ & $178/3$ & $1310/9$ & $33$ & $506/3$ & $137/3$ & $7$ & $32$ & $25$ \\
+$\ket{\Psi_6}^{(3)}$ & $-2831/405$ & $190/3$ & $458/3$ & $110/3$ & $177$ & $49$ & $8$ & $35$ & $25$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{GKS2022}
+A.~Gadde, V.~Krishna, and T.~Sharma,
+\emph{New multipartite entanglement measure and its holographic dual},
+Phys.\ Rev.\ D \textbf{106}, 126001 (2022), arXiv:2206.09723.
+
+\bibitem{PWW22}
+G.~Penington, M.~Walter, and F.~Witteveen,
+\emph{Fun with replicas: tripartitions in tensor networks and gravity},
+J.\ High Energy Phys.\ \textbf{05} (2023) 008, arXiv:2211.16045.
+
+\bibitem{GJKS2024}
+A.~Gadde, S.~Jain, V.~Krishna, H.~Kulkarni, and T.~Sharma,
+\emph{Monotonicity conjecture for multi-party entanglement I},
+J.\ High Energy Phys.\ \textbf{02} (2024) 025, arXiv:2308.16247.
+
+\bibitem{IizukaNishida2025}
+N.~Iizuka and M.~Nishida,
+\emph{Genuine multi-entropy and holography},
+Phys.\ Rev.\ D \textbf{112}, 026011 (2025), arXiv:2502.07995.
+
+\bibitem{IizukaLin2026}
+N.~Iizuka and S.~Lin,
+\emph{Symmetry-resolved genuine multi-entropy: Haar random and graph states},
+Phys.\ Rev.\ D \textbf{113}, 026016 (2026), arXiv:2511.00905.
+
+\bibitem{AkellaGaddePandey2026}
+S.~Akella, A.~Gadde, and J.~Pandey,
+\emph{Multi-invariants in stabilizer states},
+arXiv:2601.16258v1 (January 2026).
+
+\bibitem{Czech2026Arf}
+B.~Czech, Y.~Feng, X.~Wu, and M.~Xie,
+\emph{Fun with graph states: Nonlocal Bell pairs and the Arf invariant},
+arXiv:2606.06582v2 (June 2026).
+
+\bibitem{AkellaIizukaMiyata2026}
+S.~Akella, N.~Iizuka, and A.~Miyata,
+\emph{Genuine multi-entropy in the toric code},
+Phys.\ Rev.\ D \textbf{114}, 105008 (2026), arXiv:2607.06050v2.
+
+\bibitem{ChangGoswamiIizukaMiyata2026}
+Y.-C.~Chang, K.~Goswami, N.~Iizuka, and A.~Miyata,
+\emph{Genuine multi-entropy in Abelian Chern--Simons theory: Exact key-ring collapse and its breakdown for generic link states},
+arXiv:2608.29627 (August 2026).
+
+\bibitem{Czech2026Gauss}
+B.~Czech, Y.~Feng, J.~Harper, X.-X.~Ju, and Y.~Zhao,
+\emph{R\'enyi multi-entropy for stabilizer states: A finite field Gauss sum problem},
+arXiv:2610.26814v1 (October 2026).
+
+\bibitem{CamargoIizukaNishida2026}
+H.~A.~Camargo, N.~Iizuka, and M.~Nishida,
+\emph{Collapse of genuine multi-entropy in Gaussian states},
+arXiv:2612.15680v1 (December 2026).
+
+\bibitem{VandenNest2004}
+M.~Van den Nest, J.~Dehaene, and B.~De Moor,
+\emph{Graphical description of the action of local Clifford transformations on graph states},
+Phys.\ Rev.\ A \textbf{69}, 022316 (2004).
+
+\bibitem{Hein2004}
+M.~Hein, J.~Eisert, and H.~J.~Briegel,
+\emph{Multiparty entanglement in graph states},
+Phys.\ Rev.\ A \textbf{69}, 062311 (2004).
+
+\bibitem{Schlingemann2002}
+D.~Schlingemann,
+\emph{Stabilizer codes can be realized as graph codes},
+Quantum Inf.\ Comput.\ \textbf{2}, 307--323 (2002), arXiv:quant-ph/0111080.
+
+\bibitem{BahramgiriBeigi2006}
+M.~Bahramgiri and S.~Beigi,
+\emph{Graph states under the action of local Clifford group in non-binary case},
+arXiv:quant-ph/0610267 (2006).
+
+\bibitem{LangAlgebra}
+S.~Lang,
+\emph{Algebra}, 3rd ed., Graduate Texts in Mathematics \textbf{211},
+Springer, New York (2002).
+
+\end{thebibliography}
+
+\end{document}
